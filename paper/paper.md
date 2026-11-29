@@ -182,7 +182,7 @@ License & MIT & Apache-2.0 & GPL-3.0 & GPL-3.0 & GPL-3.0 & AFL & AFL \\
 
 Extensive command-line knowledge and manual installation of software dependencies are typically required to run many of the existing pipelines.
 This can make use of these tools difficult for biochemists and biologists who may have limited computational training.
-nf-core/funcscan streamlines this process by providing a single software to perform configurable screening of already assembled sequences for different gene categories with multiple complimentary tools, and aggregate and standardised screening results (Table \ref{tab:pipelines}).
+nf-core/funcscan streamlines this process by providing a single software to perform configurable screening of assembled sequences for different gene categories with multiple complimentary tools, and aggregate and standardise screening results (Table \ref{tab:pipelines}).
 
 # Software design
 
@@ -204,7 +204,7 @@ Generic protein domains and families can be further annotated with InterProScan 
 
 After screening, nf-core/funcscan aggregates the heterogeneous results from all the different tools into per-gene category summary tables.
 hAMRonization is used for ARGs [@mendes_hamronization_2024], AMPcombi for AMPs [@herbst_actifensin_2025], and a custom python script 'comBGC' for BGC tool output aggregation into singular standardised CSV files.
-Additional optional postprocessing steps includes Gene Cluster Families (GCFs) generation with BiG-SLiCE [@kautsar_big-slice_2021] for biosynthetic biodiversity analysis, and ARG normalisation and antibiotic resistance ontology (ARO) mapping mapped with argNorm [@ugarcina_perovic_argnorm_2025].
+Additional optional postprocessing steps include Gene Cluster Families (GCFs) generation with BiG-SLiCE [@kautsar_big-slice_2021] for biosynthetic biodiversity analysis, and ARG normalisation and antibiotic resistance ontology (ARO) mapping with argNorm [@ugarcina_perovic_argnorm_2025].
 
 Pipeline parameters can be adjusted by user-written or nf-core GUI-generated ([https://nf-co.re/launch](https://nf-co.re/launch)) Nextflow parameter files, or command-line arguments.
 For reproducibility and simplified installation and portability, all nf-core pipelines utilise software environments [from the Bioconda project, @Gruning2018-vr] or containers [e.g., Docker, Singularity, primarily from the Biocontainers project, @Da_Veiga_Leprevost2017-gl] for each integrated tool.
