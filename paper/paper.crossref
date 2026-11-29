@@ -1,0 +1,689 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doi_batch xmlns="http://www.crossref.org/schema/5.3.1"
+           xmlns:ai="http://www.crossref.org/AccessIndicators.xsd"
+           xmlns:rel="http://www.crossref.org/relations.xsd"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           version="5.3.1"
+           xsi:schemaLocation="http://www.crossref.org/schema/5.3.1 http://www.crossref.org/schemas/crossref5.3.1.xsd">
+  <head>
+    <doi_batch_id>20260904041210-e188118c1f5d1c04c462118ac4cb686fbfadb950</doi_batch_id>
+    <timestamp>20260904041210</timestamp>
+    <depositor>
+      <depositor_name>JOSS Admin</depositor_name>
+      <email_address>admin@theoj.org</email_address>
+    </depositor>
+    <registrant>The Open Journal</registrant>
+  </head>
+  <body>
+    <journal>
+      <journal_metadata>
+        <full_title>Journal of Open Source Software</full_title>
+        <abbrev_title>JOSS</abbrev_title>
+        <issn media_type="electronic">2475-9066</issn>
+        <doi_data>
+          <doi>10.21105/joss</doi>
+          <resource>https://joss.theoj.org</resource>
+        </doi_data>
+      </journal_metadata>
+      <journal_issue>
+        <publication_date media_type="online">
+          <month>01</month>
+          <year>1970</year>
+        </publication_date>
+        <journal_volume>
+          <volume>¿VOL?</volume>
+        </journal_volume>
+        <issue>¿ISSUE?</issue>
+      </journal_issue>
+      <journal_article publication_type="full_text">
+        <titles>
+          <title>nf-core/funcscan: A Nextflow pipeline to identify the biosynthetic potential and resistome of bacterial (meta)genomes</title>
+        </titles>
+        <contributors>
+          <person_name sequence="first" contributor_role="author">
+            <given_name>Jasmin</given_name>
+            <surname>Frangenberg</surname>
+            <affiliations>
+              <institution><institution_name>Department of Paleobiotechnology, Leibniz Institute for Natural Product Research and Infection Biology Hans Knöll Institute, Germany</institution_name><institution_id type="ror">https://ror.org/055s37c97</institution_id></institution>
+              <institution><institution_name>TIB – Leibniz Information Centre for Science and Technology, Germany</institution_name><institution_id type="ror">https://ror.org/04aj4c181</institution_id></institution>
+            </affiliations>
+            <ORCID>https://orcid.org/0009-0004-5961-4709</ORCID>
+          </person_name>
+          <person_name sequence="additional"
+                       contributor_role="author">
+            <given_name>James A. Fellows</given_name>
+            <surname>Yates</surname>
+            <affiliations>
+              <institution><institution_name>Department of Paleobiotechnology, Leibniz Institute for Natural Product Research and Infection Biology Hans Knöll Institute, Germany</institution_name><institution_id type="ror">https://ror.org/055s37c97</institution_id></institution>
+              <institution><institution_name>Department of Archaeogenetics, Max Planck Institute for Evolutionary Anthropology, Germany</institution_name><institution_id type="ror">https://ror.org/02a33b393</institution_id></institution>
+              <institution><institution_name>Associated Research Group of Archaeogenetics, Leibniz Institute for Natural Product Research and Infection Biology Hans Knöll Institute, Germany</institution_name><institution_id type="ror">https://ror.org/055s37c97</institution_id></institution>
+            </affiliations>
+            <ORCID>https://orcid.org/0000-0001-5585-6277</ORCID>
+          </person_name>
+          <person_name sequence="additional"
+                       contributor_role="author">
+            <given_name>Anan</given_name>
+            <surname>Ibrahim</surname>
+            <affiliations>
+              <institution><institution_name>Department of Paleobiotechnology, Leibniz Institute for Natural Product Research and Infection Biology Hans Knöll Institute, Germany</institution_name><institution_id type="ror">https://ror.org/055s37c97</institution_id></institution>
+            </affiliations>
+            <ORCID>https://orcid.org/0000-0003-3719-901X</ORCID>
+          </person_name>
+          <person_name sequence="additional"
+                       contributor_role="author">
+            <given_name>Louisa</given_name>
+            <surname>Perelo</surname>
+            <affiliations>
+              <institution><institution_name>Quantitative Biology Center (QBiC), University of Tübingen, Germany</institution_name><institution_id type="ror">https://ror.org/00v34f693</institution_id></institution>
+            </affiliations>
+            <ORCID>https://orcid.org/0009-0002-6815-8608</ORCID>
+          </person_name>
+          <person_name sequence="additional"
+                       contributor_role="author">
+            <given_name>Haidong</given_name>
+            <surname>Yi</surname>
+            <affiliations>
+              <institution><institution_name>St. Jude Children’s Research Hospital, USA</institution_name><institution_id type="ror">https://ror.org/02r3e0967</institution_id></institution>
+            </affiliations>
+            <ORCID>https://orcid.org/0000-0002-2591-1922</ORCID>
+          </person_name>
+          <person_name sequence="additional"
+                       contributor_role="author">
+            <given_name>Xinpeng</given_name>
+            <surname>Zhang</surname>
+            <affiliations>
+              <institution><institution_name>Nebraska Food for Health Center, Department of Food Science and Technology, University of Nebraska, USA</institution_name><institution_id type="ror">https://ror.org/043mer456</institution_id></institution>
+            </affiliations>
+            <ORCID>https://orcid.org/0000-0001-7567-8973</ORCID>
+          </person_name>
+          <person_name sequence="additional"
+                       contributor_role="author">
+            <given_name>Octavian Codrin</given_name>
+            <surname>Dediu</surname>
+            <affiliations>
+              <institution><institution_name>Faculty of Computer Science, West University of Timisoara, Romania</institution_name><institution_id type="ror">https://ror.org/0583a0t97</institution_id></institution>
+            </affiliations>
+            <ORCID>https://orcid.org/0009-0006-9204-8870</ORCID>
+          </person_name>
+          <person_name sequence="additional"
+                       contributor_role="author">
+            <given_name>Alexandru</given_name>
+            <surname>Mizeranschi</surname>
+            <affiliations>
+              <institution><institution_name>Research and Development Station for Bovine – Arad, Romania</institution_name></institution>
+              <institution><institution_name>Institute for Advanced Environmental Research, West University of Timisoara, Romania</institution_name><institution_id type="ror">https://ror.org/0583a0t97</institution_id></institution>
+            </affiliations>
+            <ORCID>https://orcid.org/0000-0002-1168-6285</ORCID>
+          </person_name>
+          <person_name sequence="additional"
+                       contributor_role="author">
+            <given_name>Moritz E.</given_name>
+            <surname>Beber</surname>
+            <affiliations>
+              <institution><institution_name>Institute for Globally Distributed Open Research and Education (IGDORE), Sweden</institution_name><institution_id type="ror">https://ror.org/01643wd06</institution_id></institution>
+            </affiliations>
+            <ORCID>https://orcid.org/0000-0003-2406-1978</ORCID>
+          </person_name>
+          <person_name sequence="additional"
+                       contributor_role="author">
+            <surname>nf-core community</surname>
+            <affiliations>
+              <institution><institution_name>nf-core community members are available at acknowledgments.</institution_name></institution>
+            </affiliations>
+          </person_name>
+          <person_name sequence="additional"
+                       contributor_role="author">
+            <given_name>Sven</given_name>
+            <surname>Nahnsen</surname>
+            <affiliations>
+              <institution><institution_name>Quantitative Biology Center (QBiC), University of Tübingen, Germany</institution_name><institution_id type="ror">https://ror.org/00v34f693</institution_id></institution>
+              <institution><institution_name>M3 Research Center, Faculty of Medicine, University of Tübingen, Germany</institution_name><institution_id type="ror">https://ror.org/03a1kwz48</institution_id></institution>
+              <institution><institution_name>Department of Computer Science, Institute for Bioinformatics and Medical Informatics (IBMI), University of Tübingen, Germany</institution_name><institution_id type="ror">https://ror.org/03a1kwz48</institution_id></institution>
+            </affiliations>
+            <ORCID>https://orcid.org/0000-0002-4375-0691</ORCID>
+          </person_name>
+          <person_name sequence="additional"
+                       contributor_role="author">
+            <given_name>Pierre</given_name>
+            <surname>Stallforth</surname>
+            <affiliations>
+              <institution><institution_name>Department of Paleobiotechnology, Leibniz Institute for Natural Product Research and Infection Biology Hans Knöll Institute, Germany</institution_name><institution_id type="ror">https://ror.org/055s37c97</institution_id></institution>
+              <institution><institution_name>Institute of Organic and Macromolecular Chemistry, Friedrich Schiller University Jena, Germany</institution_name><institution_id type="ror">https://ror.org/05qpz1x62</institution_id></institution>
+            </affiliations>
+            <ORCID>https://orcid.org/0000-0001-7260-9921</ORCID>
+          </person_name>
+          <person_name sequence="additional"
+                       contributor_role="author">
+            <given_name>Christina</given_name>
+            <surname>Warinner</surname>
+            <affiliations>
+              <institution><institution_name>Department of Archaeogenetics, Max Planck Institute for Evolutionary Anthropology, Germany</institution_name><institution_id type="ror">https://ror.org/02a33b393</institution_id></institution>
+              <institution><institution_name>Associated Research Group of Archaeogenetics, Leibniz Institute for Natural Product Research and Infection Biology Hans Knöll Institute, Germany</institution_name><institution_id type="ror">https://ror.org/055s37c97</institution_id></institution>
+              <institution><institution_name>Faculty of Biological Sciences, Friedrich-Schiller University Jena, Germany</institution_name><institution_id type="ror">https://ror.org/05qpz1x62</institution_id></institution>
+              <institution><institution_name>Department of Anthropology, Harvard University, USA</institution_name><institution_id type="ror">https://ror.org/03vek6s52</institution_id></institution>
+            </affiliations>
+            <ORCID>https://orcid.org/0000-0002-4528-5877</ORCID>
+          </person_name>
+        </contributors>
+        <publication_date>
+          <month>01</month>
+          <day>01</day>
+          <year>1970</year>
+        </publication_date>
+        <pages>
+          <first_page>¿PAGE?</first_page>
+        </pages>
+        <publisher_item>
+          <identifier id_type="doi">N/A</identifier>
+        </publisher_item>
+        <ai:program name="AccessIndicators">
+          <ai:license_ref applies_to="vor">http://creativecommons.org/licenses/by/4.0/</ai:license_ref>
+          <ai:license_ref applies_to="am">http://creativecommons.org/licenses/by/4.0/</ai:license_ref>
+          <ai:license_ref applies_to="tdm">http://creativecommons.org/licenses/by/4.0/</ai:license_ref>
+        </ai:program>
+        <rel:program>
+          <rel:related_item>
+            <rel:description>Software archive</rel:description>
+            <rel:inter_work_relation relationship-type="references" identifier-type="doi">10.5281</rel:inter_work_relation>
+          </rel:related_item>
+          <rel:related_item>
+            <rel:description>GitHub review issue</rel:description>
+            <rel:inter_work_relation relationship-type="hasReview" identifier-type="uri">https://github.com/openjournals</rel:inter_work_relation>
+          </rel:related_item>
+        </rel:program>
+        <doi_data>
+          <doi>N/A</doi>
+          <resource>https://joss.theoj.org/papers/N/A</resource>
+          <collection property="text-mining">
+            <item>
+              <resource mime_type="application/pdf">https://joss.theoj.org/papers/N/A.pdf</resource>
+            </item>
+          </collection>
+        </doi_data>
+        <citation_list>
+          <citation key="murray_global_2022">
+            <article_title>Global burden of bacterial antimicrobial resistance in 2019: A systematic analysis</article_title>
+            <author>Murray</author>
+            <journal_title>The Lancet</journal_title>
+            <issue>10325</issue>
+            <volume>399</volume>
+            <doi>10.1016/S0140-6736(21)02724-0</doi>
+            <cYear>2022</cYear>
+            <unstructured_citation>Murray, C. J. L., Ikuta, K. S., Sharara, F., Swetschinski, L., Robles Aguilar, G., Gray, A., Han, C., Bisignano, C., Rao, P., Wool, E., Johnson, S. C., Browne, A. J., Chipeta, M. G., Fell, F., Hackett, S., Haines-Woodhouse, G., Kashef Hamadani, B. H., Kumaran, E. A. P., McManigal, B., … Naghavi, M. (2022). Global burden of bacterial antimicrobial resistance in 2019: A systematic analysis. The Lancet, 399(10325), 629–655. https://doi.org/10.1016/S0140-6736(21)02724-0</unstructured_citation>
+          </citation>
+          <citation key="world_health_organization_global_2022">
+            <article_title>Global antimicrobial resistance and use surveillance system (GLASS) report 2022.</article_title>
+            <author>World Health Organization</author>
+            <cYear>2022</cYear>
+            <unstructured_citation>World Health Organization. (2022). Global antimicrobial resistance and use surveillance system (GLASS) report 2022. World Health Organization. https://www.who.int/publications/i/item/9789240062702</unstructured_citation>
+          </citation>
+          <citation key="ventola_antibiotic_2015">
+            <article_title>The antibiotic resistance crisis: Part 1: Causes and threats</article_title>
+            <author>Ventola</author>
+            <journal_title>P &amp; T: A Peer-Reviewed Journal for Formulary Management</journal_title>
+            <issue>4</issue>
+            <volume>40</volume>
+            <issn>1052-1372</issn>
+            <cYear>2015</cYear>
+            <unstructured_citation>Ventola, C. L. (2015). The antibiotic resistance crisis: Part 1: Causes and threats. P &amp; T: A Peer-Reviewed Journal for Formulary Management, 40(4), 277–283.</unstructured_citation>
+          </citation>
+          <citation key="perry_prehistory_2016">
+            <article_title>The prehistory of antibiotic resistance</article_title>
+            <author>Perry</author>
+            <journal_title>Cold Spring Harbor Perspectives in Medicine</journal_title>
+            <issue>6</issue>
+            <volume>6</volume>
+            <doi>10.1101/cshperspect.a025197</doi>
+            <issn>2157-1422</issn>
+            <cYear>2016</cYear>
+            <unstructured_citation>Perry, J., Waglechner, N., &amp; Wright, G. (2016). The prehistory of antibiotic resistance. Cold Spring Harbor Perspectives in Medicine, 6(6), a025197. https://doi.org/10.1101/cshperspect.a025197</unstructured_citation>
+          </citation>
+          <citation key="rascovan_exploring_2016">
+            <article_title>Exploring divergent antibiotic resistance genes in ancient metagenomes and discovery of a novel beta-lactamase family: Antibiotic resistance in ancient metagenomes</article_title>
+            <author>Rascovan</author>
+            <journal_title>Environmental Microbiology Reports</journal_title>
+            <issue>5</issue>
+            <volume>8</volume>
+            <doi>10.1111/1758-2229.12453</doi>
+            <cYear>2016</cYear>
+            <unstructured_citation>Rascovan, N., Telke, A., Raoult, D., Rolain, J. M., &amp; Desnues, C. (2016). Exploring divergent antibiotic resistance genes in ancient metagenomes and discovery of a novel beta-lactamase family: Antibiotic resistance in ancient metagenomes. Environmental Microbiology Reports, 8(5), 886–895. https://doi.org/10.1111/1758-2229.12453</unstructured_citation>
+          </citation>
+          <citation key="hannigan_deep_2019">
+            <article_title>A deep learning genome-mining strategy for biosynthetic gene cluster prediction</article_title>
+            <author>Hannigan</author>
+            <journal_title>Nucleic Acids Research</journal_title>
+            <issue>18</issue>
+            <volume>47</volume>
+            <doi>10.1093/nar/gkz654</doi>
+            <issn>0305-1048</issn>
+            <cYear>2019</cYear>
+            <unstructured_citation>Hannigan, G. D., Prihoda, D., Palicka, A., Soukup, J., Klempir, O., Rampula, L., Durcak, J., Wurst, M., Kotowski, J., Chang, D., Wang, R., Piizzi, G., Temesi, G., Hazuda, D. J., Woelk, C. H., &amp; Bitton, D. A. (2019). A deep learning genome-mining strategy for biosynthetic gene cluster prediction. Nucleic Acids Research, 47(18), e110–e110. https://doi.org/10.1093/nar/gkz654</unstructured_citation>
+          </citation>
+          <citation key="blin_antismash_2025">
+            <article_title>antiSMASH 8.0: Extended gene cluster detection capabilities and analyses of chemistry, enzymology, and regulation</article_title>
+            <author>Blin</author>
+            <journal_title>Nucleic Acids Research</journal_title>
+            <volume>53</volume>
+            <doi>10.1093/nar/gkaf334</doi>
+            <issn>0305-1048</issn>
+            <cYear>2025</cYear>
+            <unstructured_citation>Blin, K., Shaw, S., Vader, L., Szenei, J., Reitz, Z. L., Augustijn, H. E., Cediel-Becerra, J. D. D., Crécy-Lagard, V. de, Koetsier, R. A., Williams, S. E., Cruz-Morales, P., Wongwas, S., Segurado Luchsinger, A. E., Biermann, F., Korenskaia, A., Zdouc, M. M., Meijer, D., Terlouw, B. R., Hooft, J. J. J. van der, … Weber, T. (2025). antiSMASH 8.0: Extended gene cluster detection capabilities and analyses of chemistry, enzymology, and regulation. Nucleic Acids Research, 53, W32–W38. https://doi.org/10.1093/nar/gkaf334</unstructured_citation>
+          </citation>
+          <citation key="almeida_scalable_2023">
+            <article_title>Scalable and versatile container-based pipelines for de novo genome assembly and bacterial annotation.</article_title>
+            <author>Almeida</author>
+            <journal_title>F1000Research</journal_title>
+            <volume>12</volume>
+            <doi>10.12688/f1000research.139488.1</doi>
+            <issn>2046-1402</issn>
+            <cYear>2023</cYear>
+            <unstructured_citation>Almeida, F. M. D., Campos, T. A. D., &amp; Pappas Jr, G. J. (2023). Scalable and versatile container-based pipelines for de novo genome assembly and bacterial annotation. F1000Research, 12, 1205. https://doi.org/10.12688/f1000research.139488.1</unstructured_citation>
+          </citation>
+          <citation key="tamames_squeezemeta_2019">
+            <article_title>SqueezeMeta, a highly portable, fully automatic metagenomic analysis pipeline</article_title>
+            <author>Tamames</author>
+            <journal_title>Frontiers in Microbiology</journal_title>
+            <volume>9</volume>
+            <doi>10.3389/fmicb.2018.03349</doi>
+            <issn>1664-302X</issn>
+            <cYear>2019</cYear>
+            <unstructured_citation>Tamames, J., &amp; Puente-Sánchez, F. (2019). SqueezeMeta, a highly portable, fully automatic metagenomic analysis pipeline. Frontiers in Microbiology, 9, 3349. https://doi.org/10.3389/fmicb.2018.03349</unstructured_citation>
+          </citation>
+          <citation key="dong_integrated_2019">
+            <article_title>An integrated pipeline for annotation and visualization of metagenomic contigs</article_title>
+            <author>Dong</author>
+            <journal_title>Frontiers in Genetics</journal_title>
+            <volume>10</volume>
+            <doi>10.3389/fgene.2019.00999</doi>
+            <issn>1664-8021</issn>
+            <cYear>2019</cYear>
+            <unstructured_citation>Dong, X., &amp; Strous, M. (2019). An integrated pipeline for annotation and visualization of metagenomic contigs. Frontiers in Genetics, 10, 999. https://doi.org/10.3389/fgene.2019.00999</unstructured_citation>
+          </citation>
+          <citation key="yin_args-oap_2022">
+            <article_title>ARGs-OAP v3.0: Antibiotic-resistance gene database curation and analysis pipeline optimization</article_title>
+            <author>Yin</author>
+            <journal_title>Engineering</journal_title>
+            <doi>10.1016/j.eng.2022.10.011</doi>
+            <cYear>2022</cYear>
+            <unstructured_citation>Yin, X., Zheng, X., Li, L., Zhang, A.-N., Jiang, X.-T., &amp; Zhang, T. (2022). ARGs-OAP v3.0: Antibiotic-resistance gene database curation and analysis pipeline optimization. Engineering, S2095809922008062. https://doi.org/10.1016/j.eng.2022.10.011</unstructured_citation>
+          </citation>
+          <citation key="de_nies_pathofact_2021">
+            <article_title>PathoFact: A pipeline for the prediction of virulence factors and antimicrobial resistance genes in metagenomic data</article_title>
+            <author>De Nies</author>
+            <journal_title>Microbiome</journal_title>
+            <issue>1</issue>
+            <volume>9</volume>
+            <doi>10.1186/s40168-020-00993-9</doi>
+            <issn>2049-2618</issn>
+            <cYear>2021</cYear>
+            <unstructured_citation>De Nies, L., Lopes, S., Busi, S. B., Galata, V., Heintz-Buschart, A., Laczny, C. C., May, P., &amp; Wilmes, P. (2021). PathoFact: A pipeline for the prediction of virulence factors and antimicrobial resistance genes in metagenomic data. Microbiome, 9(1), 49. https://doi.org/10.1186/s40168-020-00993-9</unstructured_citation>
+          </citation>
+          <citation key="gurbich_mettannotator_2025">
+            <article_title>Mettannotator: A comprehensive and scalable nextflow annotation pipeline for prokaryotic assemblies</article_title>
+            <author>Gurbich</author>
+            <journal_title>Bioinformatics</journal_title>
+            <issue>2</issue>
+            <volume>41</volume>
+            <doi>10.1093/bioinformatics/btaf037</doi>
+            <issn>1367-4811</issn>
+            <cYear>2025</cYear>
+            <unstructured_citation>Gurbich, T. A., Beracochea, M., De Silva, N. H., &amp; Finn, R. D. (2025). Mettannotator: A comprehensive and scalable nextflow annotation pipeline for prokaryotic assemblies. Bioinformatics, 41(2), btaf037. https://doi.org/10.1093/bioinformatics/btaf037</unstructured_citation>
+          </citation>
+          <citation key="di_tommaso_nextflow_2017">
+            <article_title>Nextflow enables reproducible computational workflows</article_title>
+            <author>Di Tommaso</author>
+            <journal_title>Nature Biotechnology</journal_title>
+            <issue>4</issue>
+            <volume>35</volume>
+            <doi>10.1038/nbt.3820</doi>
+            <issn>1087-0156</issn>
+            <cYear>2017</cYear>
+            <unstructured_citation>Di Tommaso, P., Chatzou, M., Floden, E. W., Barja, P. P., Palumbo, E., &amp; Notredame, C. (2017). Nextflow enables reproducible computational workflows. Nature Biotechnology, 35(4), 316–319. https://doi.org/10.1038/nbt.3820</unstructured_citation>
+          </citation>
+          <citation key="ewels_nf-core_2020">
+            <article_title>The nf-core framework for community-curated bioinformatics pipelines</article_title>
+            <author>Ewels</author>
+            <journal_title>Nature Biotechnology</journal_title>
+            <issue>3</issue>
+            <volume>38</volume>
+            <doi>10.1038/s41587-020-0439-x</doi>
+            <issn>1087-0156</issn>
+            <cYear>2020</cYear>
+            <unstructured_citation>Ewels, P. A., Peltzer, A., Fillinger, S., Patel, H., Alneberg, J., Wilm, A., Garcia, M. U., Di Tommaso, P., &amp; Nahnsen, S. (2020). The nf-core framework for community-curated bioinformatics pipelines. Nature Biotechnology, 38(3), 276–278. https://doi.org/10.1038/s41587-020-0439-x</unstructured_citation>
+          </citation>
+          <citation key="porse_biochemical_2018">
+            <article_title>Biochemical mechanisms determine the functional compatibility of heterologous genes</article_title>
+            <author>Porse</author>
+            <journal_title>Nature Communications</journal_title>
+            <issue>1</issue>
+            <volume>9</volume>
+            <doi>10.1038/s41467-018-02944-3</doi>
+            <issn>2041-1723</issn>
+            <cYear>2018</cYear>
+            <unstructured_citation>Porse, A., Schou, T. S., Munck, C., Ellabaan, M. M. H., &amp; Sommer, M. O. A. (2018). Biochemical mechanisms determine the functional compatibility of heterologous genes. Nature Communications, 9(1), 522. https://doi.org/10.1038/s41467-018-02944-3</unstructured_citation>
+          </citation>
+          <citation key="torsten_seemann_abricate_2020">
+            <article_title>ABRicate</article_title>
+            <author>Seemann</author>
+            <cYear>2020</cYear>
+            <unstructured_citation>Seemann, T. (2020). ABRicate. https://github.com/tseemann/abricate</unstructured_citation>
+          </citation>
+          <citation key="feldgarden_amrfinderplus_2021">
+            <article_title>AMRFinderPlus and the reference gene catalog facilitate examination of the genomic links among antimicrobial resistance, stress response, and virulence</article_title>
+            <author>Feldgarden</author>
+            <journal_title>Scientific Reports</journal_title>
+            <issue>1</issue>
+            <volume>11</volume>
+            <doi>10.1038/s41598-021-91456-0</doi>
+            <issn>2045-2322</issn>
+            <cYear>2021</cYear>
+            <unstructured_citation>Feldgarden, M., Brover, V., Gonzalez-Escalona, N., Frye, J. G., Haendiges, J., Haft, D. H., Hoffmann, M., Pettengill, J. B., Prasad, A. B., Tillman, G. E., Tyson, G. H., &amp; Klimke, W. (2021). AMRFinderPlus and the reference gene catalog facilitate examination of the genomic links among antimicrobial resistance, stress response, and virulence. Scientific Reports, 11(1), 12728. https://doi.org/10.1038/s41598-021-91456-0</unstructured_citation>
+          </citation>
+          <citation key="feldgarden_validating_2019">
+            <article_title>Validating the AMRFinder tool and resistance gene database by using antimicrobial resistance genotype-phenotype correlations in a collection of isolates</article_title>
+            <author>Feldgarden</author>
+            <journal_title>Antimicrobial Agents and Chemotherapy</journal_title>
+            <issue>11</issue>
+            <volume>63</volume>
+            <doi>10.1128/AAC.00483-19</doi>
+            <issn>0066-4804</issn>
+            <cYear>2019</cYear>
+            <unstructured_citation>Feldgarden, M., Brover, V., Haft, D. H., Prasad, A. B., Slotta, D. J., Tolstoy, I., Tyson, G. H., Zhao, S., Hsu, C.-H., McDermott, P. F., Tadesse, D. A., Morales, C., Simmons, M., Tillman, G., Wasilenko, J., Folster, J. P., &amp; Klimke, W. (2019). Validating the AMRFinder tool and resistance gene database by using antimicrobial resistance genotype-phenotype correlations in a collection of isolates. Antimicrobial Agents and Chemotherapy, 63(11), e00483–19. https://doi.org/10.1128/AAC.00483-19</unstructured_citation>
+          </citation>
+          <citation key="arango-argoty_deeparg_2018">
+            <article_title>DeepARG: A deep learning approach for predicting antibiotic resistance genes from metagenomic data</article_title>
+            <author>Arango-Argoty</author>
+            <journal_title>Microbiome</journal_title>
+            <issue>1</issue>
+            <volume>6</volume>
+            <doi>10.1186/s40168-018-0401-z</doi>
+            <issn>2049-2618</issn>
+            <cYear>2018</cYear>
+            <unstructured_citation>Arango-Argoty, G., Garner, E., Pruden, A., Heath, L. S., Vikesland, P., &amp; Zhang, L. (2018). DeepARG: A deep learning approach for predicting antibiotic resistance genes from metagenomic data. Microbiome, 6(1), 23. https://doi.org/10.1186/s40168-018-0401-z</unstructured_citation>
+          </citation>
+          <citation key="herbst_actifensin_2025">
+            <article_title>Actifensin evolution in the human oral cavity over the past 100,000 years</article_title>
+            <author>Herbst</author>
+            <journal_title>Journal of the American Chemical Society</journal_title>
+            <issue>52</issue>
+            <volume>147</volume>
+            <doi>10.1021/jacs.5c14335</doi>
+            <issn>0002-7863</issn>
+            <cYear>2025</cYear>
+            <unstructured_citation>Herbst, R., Ibrahim, A., Hübner, A., Knüpfer, U., Regestein, L., Wiedemann, C., Hellmich, U. A., Warinner, C., &amp; Stallforth, P. (2025). Actifensin evolution in the human oral cavity over the past 100,000 years. Journal of the American Chemical Society, 147(52), 48060–48071. https://doi.org/10.1021/jacs.5c14335</unstructured_citation>
+          </citation>
+          <citation key="schwengers_bakta_2021">
+            <article_title>Bakta: Rapid and standardized annotation of bacterial genomes via alignment-free sequence identification: Find out more about bakta, the motivation, challenges and applications, here.</article_title>
+            <author>Schwengers</author>
+            <journal_title>Microbial Genomics</journal_title>
+            <issue>11</issue>
+            <volume>7</volume>
+            <doi>10.1099/mgen.0.000685</doi>
+            <issn>2057-5858</issn>
+            <cYear>2021</cYear>
+            <unstructured_citation>Schwengers, O., Jelonek, L., Dieckmann, M. A., Beyvers, S., Blom, J., &amp; Goesmann, A. (2021). Bakta: Rapid and standardized annotation of bacterial genomes via alignment-free sequence identification: Find out more about bakta, the motivation, challenges and applications, here. Microbial Genomics, 7(11). https://doi.org/10.1099/mgen.0.000685</unstructured_citation>
+          </citation>
+          <citation key="kautsar_big-slice_2021">
+            <article_title>BiG-SLiCE: A highly scalable tool maps the diversity of 1.2 million biosynthetic gene clusters</article_title>
+            <author>Kautsar</author>
+            <journal_title>GigaScience</journal_title>
+            <issue>1</issue>
+            <volume>10</volume>
+            <doi>10.1093/gigascience/giaa154</doi>
+            <issn>2047-217X</issn>
+            <cYear>2021</cYear>
+            <unstructured_citation>Kautsar, S. A., Hooft, J. J. J. van der, Ridder, D. de, &amp; Medema, M. H. (2021). BiG-SLiCE: A highly scalable tool maps the diversity of 1.2 million biosynthetic gene clusters. GigaScience, 10(1), giaa154. https://doi.org/10.1093/gigascience/giaa154</unstructured_citation>
+          </citation>
+          <citation key="jones_interproscan_2014">
+            <article_title>InterProScan 5: Genome-scale protein function classification</article_title>
+            <author>Jones</author>
+            <journal_title>Bioinformatics</journal_title>
+            <issue>9</issue>
+            <volume>30</volume>
+            <doi>10.1093/bioinformatics/btu031</doi>
+            <issn>1367-4811</issn>
+            <cYear>2014</cYear>
+            <unstructured_citation>Jones, P., Binns, D., Chang, H.-Y., Fraser, M., Li, W., McAnulla, C., McWilliam, H., Maslen, J., Mitchell, A., Nuka, G., Pesseat, S., Quinn, A. F., Sangrador-Vegas, A., Scheremetjew, M., Yong, S.-Y., Lopez, R., &amp; Hunter, S. (2014). InterProScan 5: Genome-scale protein function classification. Bioinformatics, 30(9), 1236–1240. https://doi.org/10.1093/bioinformatics/btu031</unstructured_citation>
+          </citation>
+          <citation key="mirdita_fast_2021">
+            <article_title>Fast and sensitive taxonomic assignment to metagenomic contigs</article_title>
+            <author>Mirdita</author>
+            <journal_title>Bioinformatics</journal_title>
+            <issue>18</issue>
+            <volume>37</volume>
+            <doi>10.1093/bioinformatics/btab184</doi>
+            <issn>1367-4803</issn>
+            <cYear>2021</cYear>
+            <unstructured_citation>Mirdita, M., Steinegger, M., Breitwieser, F., Söding, J., &amp; Levy Karin, E. (2021). Fast and sensitive taxonomic assignment to metagenomic contigs. Bioinformatics, 37(18), 3029–3031. https://doi.org/10.1093/bioinformatics/btab184</unstructured_citation>
+          </citation>
+          <citation key="alcock_card_2023">
+            <article_title>CARD 2023: Expanded curation, support for machine learning, and resistome prediction at the comprehensive antibiotic resistance database</article_title>
+            <author>Alcock</author>
+            <journal_title>Nucleic Acids Research</journal_title>
+            <volume>51</volume>
+            <doi>10.1093/nar/gkac920</doi>
+            <issn>0305-1048</issn>
+            <cYear>2023</cYear>
+            <unstructured_citation>Alcock, B. P., Huynh, W., Chalil, R., Smith, K. W., Raphenya, A. R., Wlodarski, M. A., Edalatmand, A., Petkau, A., Syed, S. A., Tsang, K. K., Baker, S. J. C., Dave, M., McCarthy, M. C., Mukiri, K. M., Nasir, J. A., Golbon, B., Imtiaz, H., Jiang, X., Kaur, K., … McArthur, A. G. (2023). CARD 2023: Expanded curation, support for machine learning, and resistome prediction at the comprehensive antibiotic resistance database. Nucleic Acids Research, 51, D690–D699. https://doi.org/10.1093/nar/gkac920</unstructured_citation>
+          </citation>
+          <citation key="berglund_identification_2019">
+            <article_title>Identification and reconstruction of novel antibiotic resistance genes from metagenomes</article_title>
+            <author>Berglund</author>
+            <journal_title>Microbiome</journal_title>
+            <issue>1</issue>
+            <volume>7</volume>
+            <doi>10.1186/s40168-019-0670-1</doi>
+            <issn>2049-2618</issn>
+            <cYear>2019</cYear>
+            <unstructured_citation>Berglund, F., Österlund, T., Boulund, F., Marathe, N. P., Larsson, D. G. J., &amp; Kristiansson, E. (2019). Identification and reconstruction of novel antibiotic resistance genes from metagenomes. Microbiome, 7(1), 52. https://doi.org/10.1186/s40168-019-0670-1</unstructured_citation>
+          </citation>
+          <citation key="carroll_accurate_2021">
+            <article_title>Accurate de novo identification of biosynthetic gene clusters with GECCO</article_title>
+            <author>Carroll</author>
+            <doi>10.1101/2021.05.03.442509</doi>
+            <cYear>2021</cYear>
+            <unstructured_citation>Carroll, L. M., Larralde, M., Fleck, J. S., Ponnudurai, R., Milanese, A., Cappio, E., &amp; Zeller, G. (2021). Accurate de novo identification of biosynthetic gene clusters with GECCO [Preprint]. Bioinformatics. https://doi.org/10.1101/2021.05.03.442509</unstructured_citation>
+          </citation>
+          <citation key="eddy_accelerated_2011">
+            <article_title>Accelerated profile HMM searches</article_title>
+            <author>Eddy</author>
+            <journal_title>PLoS Computational Biology</journal_title>
+            <issue>10</issue>
+            <volume>7</volume>
+            <doi>10.1371/journal.pcbi.1002195</doi>
+            <issn>1553-7358</issn>
+            <cYear>2011</cYear>
+            <unstructured_citation>Eddy, S. R. (2011). Accelerated profile HMM searches. PLoS Computational Biology, 7(10), e1002195. https://doi.org/10.1371/journal.pcbi.1002195</unstructured_citation>
+          </citation>
+          <citation key="fingerhut_ampir_2021">
+            <article_title>Ampir: An r package for fast genome-wide prediction of antimicrobial peptides</article_title>
+            <author>Fingerhut</author>
+            <journal_title>Bioinformatics</journal_title>
+            <issue>21</issue>
+            <volume>36</volume>
+            <doi>10.1093/bioinformatics/btaa653</doi>
+            <issn>1367-4803</issn>
+            <cYear>2021</cYear>
+            <unstructured_citation>Fingerhut, L. C. H. W., Miller, D. J., Strugnell, J. M., Daly, N. L., &amp; Cooke, I. R. (2021). Ampir: An r package for fast genome-wide prediction of antimicrobial peptides. Bioinformatics, 36(21), 5262–5263. https://doi.org/10.1093/bioinformatics/btaa653</unstructured_citation>
+          </citation>
+          <citation key="li_models_2023">
+            <article_title>Models and data of AMPlify: A deep learning tool for antimicrobial peptide prediction</article_title>
+            <author>Li</author>
+            <journal_title>BMC Research Notes</journal_title>
+            <issue>1</issue>
+            <volume>16</volume>
+            <doi>10.1186/s13104-023-06279-1</doi>
+            <issn>1756-0500</issn>
+            <cYear>2023</cYear>
+            <unstructured_citation>Li, C., Warren, R. L., &amp; Birol, I. (2023). Models and data of AMPlify: A deep learning tool for antimicrobial peptide prediction. BMC Research Notes, 16(1), 11. https://doi.org/10.1186/s13104-023-06279-1</unstructured_citation>
+          </citation>
+          <citation key="li_amplify_2022">
+            <article_title>AMPlify: Attentive deep learning model for discovery of novel antimicrobial peptides effective against WHO priority pathogens</article_title>
+            <author>Li</author>
+            <journal_title>BMC Genomics</journal_title>
+            <issue>1</issue>
+            <volume>23</volume>
+            <doi>10.1186/s12864-022-08310-4</doi>
+            <issn>1471-2164</issn>
+            <cYear>2022</cYear>
+            <unstructured_citation>Li, C., Sutherland, D., Hammond, S. A., Yang, C., Taho, F., Bergman, L., Houston, S., Warren, R. L., Wong, T., Hoang, L. M. N., Cameron, C. E., Helbing, C. C., &amp; Birol, I. (2022). AMPlify: Attentive deep learning model for discovery of novel antimicrobial peptides effective against WHO priority pathogens. BMC Genomics, 23(1), 77. https://doi.org/10.1186/s12864-022-08310-4</unstructured_citation>
+          </citation>
+          <citation key="santos-junior_macrel_2020">
+            <article_title>Macrel: Antimicrobial peptide screening in genomes and metagenomes</article_title>
+            <author>Santos-Júnior</author>
+            <journal_title>PeerJ</journal_title>
+            <volume>8</volume>
+            <doi>10.7717/peerj.10555</doi>
+            <issn>2167-8359</issn>
+            <cYear>2020</cYear>
+            <unstructured_citation>Santos-Júnior, C. D., Pan, S., Zhao, X.-M., &amp; Coelho, L. P. (2020). Macrel: Antimicrobial peptide screening in genomes and metagenomes. PeerJ, 8, e10555. https://doi.org/10.7717/peerj.10555</unstructured_citation>
+          </citation>
+          <citation key="zheng_dbcan3_2023">
+            <article_title>dbCAN3: Automated carbohydrate-active enzyme and substrate annotation</article_title>
+            <author>Zheng</author>
+            <journal_title>Nucleic Acids Research</journal_title>
+            <volume>51</volume>
+            <doi>10.1093/nar/gkad328</doi>
+            <issn>0305-1048</issn>
+            <cYear>2023</cYear>
+            <unstructured_citation>Zheng, J., Ge, Q., Yan, Y., Zhang, X., Huang, L., &amp; Yin, Y. (2023). dbCAN3: Automated carbohydrate-active enzyme and substrate annotation. Nucleic Acids Research, 51, W115–W121. https://doi.org/10.1093/nar/gkad328</unstructured_citation>
+          </citation>
+          <citation key="mendes_hamronization_2024">
+            <article_title>hAMRonization: Enhancing antimicrobial resistance prediction using the PHA4GE AMR detection specification and tooling</article_title>
+            <author>Mendes</author>
+            <doi>10.1101/2024.03.07.583950</doi>
+            <cYear>2024</cYear>
+            <unstructured_citation>Mendes, I., Griffiths, E., Manuele, A., Fornika, D., Tausch, S. H., Le-Viet, T., Phelan, J., Meehan, C. J., Raphenya, A. R., Alcock, B., Culp, E., Lorenzo, F., Haim, M. S., Witney, A., Black, A., Katz, L., Oluniyi, P., Olawoye, I., Timme, R., … Maguire, F. (2024). hAMRonization: Enhancing antimicrobial resistance prediction using the PHA4GE AMR detection specification and tooling. https://doi.org/10.1101/2024.03.07.583950</unstructured_citation>
+          </citation>
+          <citation key="Hyatt2010-yv">
+            <article_title>Prodigal: Prokaryotic gene recognition and translation initiation site identification</article_title>
+            <author>Hyatt</author>
+            <journal_title>BMC bioinformatics</journal_title>
+            <volume>11</volume>
+            <doi>10.1186/1471-2105-11-119</doi>
+            <issn>1471-2105</issn>
+            <cYear>2010</cYear>
+            <unstructured_citation>Hyatt, D., Chen, G.-L., Locascio, P. F., Land, M. L., Larimer, F. W., &amp; Hauser, L. J. (2010). Prodigal: Prokaryotic gene recognition and translation initiation site identification. BMC Bioinformatics, 11, 119. https://doi.org/10.1186/1471-2105-11-119</unstructured_citation>
+          </citation>
+          <citation key="Seemann2014-ee">
+            <article_title>Prokka: Rapid prokaryotic genome annotation</article_title>
+            <author>Seemann</author>
+            <journal_title>Bioinformatics</journal_title>
+            <issue>14</issue>
+            <volume>30</volume>
+            <doi>10.1093/bioinformatics/btu153</doi>
+            <issn>1367-4803</issn>
+            <cYear>2014</cYear>
+            <unstructured_citation>Seemann, T. (2014). Prokka: Rapid prokaryotic genome annotation. Bioinformatics, 30(14), 2068–2069. https://doi.org/10.1093/bioinformatics/btu153</unstructured_citation>
+          </citation>
+          <citation key="Larralde2022-uu">
+            <article_title>Pyrodigal: Python bindings and interface to prodigal, an efficient method for gene prediction in prokaryotes</article_title>
+            <author>Larralde</author>
+            <journal_title>Journal of Open Source Software</journal_title>
+            <issue>72</issue>
+            <volume>7</volume>
+            <doi>10.21105/joss.04296</doi>
+            <issn>2475-9066</issn>
+            <cYear>2022</cYear>
+            <unstructured_citation>Larralde, M. (2022). Pyrodigal: Python bindings and interface to prodigal, an efficient method for gene prediction in prokaryotes. Journal of Open Source Software, 7(72), 4296. https://doi.org/10.21105/joss.04296</unstructured_citation>
+          </citation>
+          <citation key="Gruning2018-vr">
+            <article_title>Bioconda: Sustainable and comprehensive software distribution for the life sciences</article_title>
+            <author>Grüning</author>
+            <journal_title>Nature methods</journal_title>
+            <issue>7</issue>
+            <volume>15</volume>
+            <doi>10.1038/s41592-018-0046-7</doi>
+            <issn>1548-7091</issn>
+            <cYear>2018</cYear>
+            <unstructured_citation>Grüning, B., Dale, R., Sjödin, A., Chapman, B. A., Rowe, J., Tomkins-Tinch, C. H., Valieris, R., Köster, J., &amp; Bioconda Team. (2018). Bioconda: Sustainable and comprehensive software distribution for the life sciences. Nature Methods, 15(7), 475–476. https://doi.org/10.1038/s41592-018-0046-7</unstructured_citation>
+          </citation>
+          <citation key="Da_Veiga_Leprevost2017-gl">
+            <article_title>BioContainers: An open-source and community-driven framework for software standardization</article_title>
+            <author>Veiga Leprevost</author>
+            <journal_title>Bioinformatics (Oxford, England)</journal_title>
+            <issue>16</issue>
+            <volume>33</volume>
+            <doi>10.1093/bioinformatics/btx192</doi>
+            <issn>1367-4803</issn>
+            <cYear>2017</cYear>
+            <unstructured_citation>Veiga Leprevost, F. da, Grüning, B. A., Alves Aflitos, S., Röst, H. L., Uszkoreit, J., Barsnes, H., Vaudel, M., Moreno, P., Gatto, L., Weber, J., Bai, M., Jimenez, R. C., Sachsenberg, T., Pfeuffer, J., Vera Alvarez, R., Griss, J., Nesvizhskii, A. I., &amp; Perez-Riverol, Y. (2017). BioContainers: An open-source and community-driven framework for software standardization. Bioinformatics (Oxford, England), 33(16), 2580–2582. https://doi.org/10.1093/bioinformatics/btx192</unstructured_citation>
+          </citation>
+          <citation key="Janak2026-ek">
+            <article_title>When probiotics turn deadly: A case of lacticaseibacillus rhamnosus sepsis in a burn patient</article_title>
+            <author>Janák</author>
+            <journal_title>Folia microbiologica</journal_title>
+            <doi>10.1007/s12223-026-01445-x</doi>
+            <issn>0015-5632</issn>
+            <cYear>2026</cYear>
+            <unstructured_citation>Janák, D., Bakalář, B., Fridrichová, M., Zwinsova, B., Zajíček, R., Lipový, B., &amp; Borilova Linhartova, P. (2026). When probiotics turn deadly: A case of lacticaseibacillus rhamnosus sepsis in a burn patient. Folia Microbiologica, 1–6. https://doi.org/10.1007/s12223-026-01445-x</unstructured_citation>
+          </citation>
+          <citation key="Tighe2024-fq">
+            <article_title>Biomolecular analysis of arctic microorganisms capable of psychrophilic growth on biodegradable and compostable plastic</article_title>
+            <author>Tighe</author>
+            <journal_title>Journal of Biomolecular Techniques</journal_title>
+            <issue>4</issue>
+            <volume>35</volume>
+            <doi>10.7171/3fc1f5fe.601df0cc</doi>
+            <issn>1524-0215</issn>
+            <cYear>2024</cYear>
+            <unstructured_citation>Tighe, S. W., Curd, E., Tracy, K. M., Finstad, K. H., Vellone, D. L., Hadley, S. R., &amp; Dragon, J. A. (2024). Biomolecular analysis of arctic microorganisms capable of psychrophilic growth on biodegradable and compostable plastic. Journal of Biomolecular Techniques, 35(4), 3fc1f5fe.601df0cc. https://doi.org/10.7171/3fc1f5fe.601df0cc</unstructured_citation>
+          </citation>
+          <citation key="Istanbullugil2026-fg">
+            <article_title>Koumiss microbiome: Investigation of the microbial composition and functional potential of a unique beverage of fermented milk produced at kyrgyz mountains</article_title>
+            <author>İstanbullugil</author>
+            <journal_title>Probiotics and Antimicrobial Proteins</journal_title>
+            <issue>1</issue>
+            <volume>18</volume>
+            <doi>10.1007/s12602-025-10718-9</doi>
+            <issn>1867-1306</issn>
+            <cYear>2026</cYear>
+            <unstructured_citation>İstanbullugil, F. R., Sanli, K., Ozturk, T., Keskin, B. C., Düyşöbayeva, A., Risvanli, A., Acaröz, U., Acaröz, D. A., Salykov, R., &amp; Sahin, M. (2026). Koumiss microbiome: Investigation of the microbial composition and functional potential of a unique beverage of fermented milk produced at kyrgyz mountains. Probiotics and Antimicrobial Proteins, 18(1), 18–34. https://doi.org/10.1007/s12602-025-10718-9</unstructured_citation>
+          </citation>
+          <citation key="Liepa2026-sw">
+            <article_title>Urban wastewater metagenomics reveals the antibiotic resistance gene distribution across latvian municipalities</article_title>
+            <author>Liepa</author>
+            <journal_title>Microorganisms</journal_title>
+            <issue>1</issue>
+            <volume>14</volume>
+            <doi>10.3390/microorganisms14010145</doi>
+            <issn>2076-2607</issn>
+            <cYear>2026</cYear>
+            <unstructured_citation>Liepa, E., Ustinova, M., Gudra, D., Roga, A., Kalnina, I., Dejus, B., Dejus, S., Strods, M., Tomsone, L. E., Kibilds, J., Bartkevics, V., Berzins, A., Dumpis, U., Juhna, T., &amp; Fridmanis, D. (2026). Urban wastewater metagenomics reveals the antibiotic resistance gene distribution across latvian municipalities. Microorganisms, 14(1), 145. https://doi.org/10.3390/microorganisms14010145</unstructured_citation>
+          </citation>
+          <citation key="Shen2024-mg">
+            <article_title>SeqKit2: A swiss army knife for sequence and alignment processing</article_title>
+            <author>Shen</author>
+            <journal_title>iMeta</journal_title>
+            <doi>10.1002/imt2.191</doi>
+            <issn>2770-596X</issn>
+            <cYear>2024</cYear>
+            <unstructured_citation>Shen, W., Sipos, B., &amp; Zhao, L. (2024). SeqKit2: A swiss army knife for sequence and alignment processing. iMeta, e191. https://doi.org/10.1002/imt2.191</unstructured_citation>
+          </citation>
+          <citation key="Langer2025-th">
+            <article_title>Empowering bioinformatics communities with nextflow and nf-core</article_title>
+            <author>Langer</author>
+            <journal_title>Genome Biology</journal_title>
+            <issue>1</issue>
+            <volume>26</volume>
+            <doi>10.1186/s13059-025-03673-9</doi>
+            <issn>1474-7596</issn>
+            <cYear>2025</cYear>
+            <unstructured_citation>Langer, B. E., Amaral, A., Baudement, M.-O., Bonath, F., Charles, M., Chitneedi, P. K., Clark, E. L., Di Tommaso, P., Djebali, S., Ewels, P. A., Eynard, S., Fellows Yates, J. A., Fischer, D., Floden, E. W., Foissac, S., Gabernet, G., Garcia, M. U., Gillard, G., Gundappa, M. K., … Community, T. N.-C. (2025). Empowering bioinformatics communities with nextflow and nf-core. Genome Biology, 26(1), 228. https://doi.org/10.1186/s13059-025-03673-9</unstructured_citation>
+          </citation>
+          <citation key="ugarcina_perovic_argnorm_2025">
+            <article_title>argNorm: Normalization of antibiotic resistance gene annotations to the antibiotic resistance ontology (ARO)</article_title>
+            <author>Ugarcina Perovic</author>
+            <journal_title>Bioinformatics</journal_title>
+            <issue>5</issue>
+            <volume>41</volume>
+            <doi>10.1093/bioinformatics/btaf173</doi>
+            <issn>1367-4811</issn>
+            <cYear>2025</cYear>
+            <unstructured_citation>Ugarcina Perovic, S., Ramji, V., Chong, H., Duan, Y., Maguire, F., &amp; Coelho, L. P. (2025). argNorm: Normalization of antibiotic resistance gene annotations to the antibiotic resistance ontology (ARO). Bioinformatics, 41(5), btaf173. https://doi.org/10.1093/bioinformatics/btaf173</unstructured_citation>
+          </citation>
+        </citation_list>
+      </journal_article>
+    </journal>
+  </body>
+</doi_batch>
