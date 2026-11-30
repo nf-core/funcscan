@@ -130,19 +130,19 @@ header-includes:
 
 # Summary
 
-Genome-mining of bacterial DNA enables the discovery of antimicrobial resistance-related genes, genes required for the biosynthesis of low molecular weight natural products, and other specialised metabolites.
-However, execution of the multiple bioinformatic tools used in screening analyses remains inefficient due to heterogeneous software interfaces, reporting, and formatting of the output files of similar tools, which limits scalability of such analyses.
+Genome-mining of bacterial DNA enables the discovery of antimicrobial resistance-related genes, as well as genes required for the biosynthesis of low molecular weight natural products and other specialised metabolites.
+However, execution of the multiple bioinformatic tools used in screening analyses remains inefficient due to the heterogeneous software interfaces, reporting, and formatting of the output files of similar tools, which limits scalability of such analyses.
 
 nf-core/funcscan is a portable and reproducible open source Nextflow bioinformatics pipeline for the screening of microbial functional features from assembled contigs or genomes.
-The pipeline executes up to 13 tools to simultaneously identify biosynthetic gene clusters, antimicrobial peptides, antibiotic resistance genes, and carbohydrate-active enzymes
+The pipeline executes up to 13 tools to simultaneously identify biosynthetic gene clusters, antimicrobial peptides, antibiotic resistance genes, and carbohydrate-active enzymes.
 It also performs taxonomic classification of partial or full genomes.
-To facilitate efficient results comparison and evaluation, it supports cross-tool output file standardisation and aggregation.
+To facilitate efficient comparison and evaluation of results, it supports cross-tool output file standardisation and aggregation.
 
 # Statement of need
 
 Researchers often use multiple tools to maximise detection sensitivity during genomic screening for potential gene candidates, as each tool uses different search algorithms and microbial metabolite databases.
-However, heterogeneous installations, inputs, and execution interfaces of these standalone tools impede scalability, and decrease reproducibility due to user-error when executed manually.
-Additionally, output formats are not standardised, making cross-comparison of results between tools and databases difficult and requires inefficient manual postprocessing and inspection.
+However, the heterogeneous installations, inputs, and execution interfaces of these standalone tools impede scalability and decrease reproducibility due to user-error when executed manually.
+Additionally, output formats are not standardised, making cross-comparison of results between tools and databases difficult and requiring inefficient manual postprocessing and inspection.
 
 The current need for manual execution and postprocessing impacts the discovery of new drugs.
 The rise of multidrug resistant bacteria [@ventola_antibiotic_2015; @perry_prehistory_2016; @rascovan_exploring_2016] and reduction of global surveillance in healthcare and agriculture pose major threats to global health [@murray_global_2022; @world_health_organization_global_2022].
@@ -153,12 +153,11 @@ Here, we present nf-core/funcscan, a Nextflow [@di_tommaso_nextflow_2017] pipeli
 # State of the field
 
 Previous efforts to scale up the predictive power of different tools for functional gene prediction include mettannotator [@gurbich_mettannotator_2025], bacannot [@almeida_scalable_2023], PathoFact [@de_nies_pathofact_2021] SqueezeMeta [@tamames_squeezemeta_2019], MetaErg [@dong_integrated_2019], and ARGs-OAP [@yin_args-oap_2022] (Table \ref{tab:pipelines}).
-However, these tools and pipelines serve different goals.
-For example: focusing on individual gene categories or functions (e.g., antimicrobial resistance), aiming to be 'end-to-end' pipelines that may not fit into existing workflows preferring other read-preprocessing or assembly approaches, or omit generation of contextual information useful for downstream wet lab experiments.
+However, these tools and pipelines serve different goals by focusing only on individual gene categories or functions (e.g., antimicrobial resistance), by aiming to be 'end-to-end' pipelines that may not fit into existing workflows utilizing other read-preprocessing or assembly approaches, or by omitting generation of contextual information useful for downstream wet lab experiments.
 
 Extensive command-line knowledge and manual installation of software dependencies are typically required to run many of the existing pipelines.
 This can make use of these tools difficult for biochemists and biologists who may have limited computational training.
-nf-core/funcscan streamlines this process by providing a single software to perform configurable screening of assembled sequences for different gene categories with multiple complimentary tools, and aggregate and standardise screening results (Table \ref{tab:pipelines}).
+nf-core/funcscan streamlines this process by providing a single software solution to perform configurable screening of assembled sequences for different gene categories with multiple complimentary tools, and to aggregate and standardise the screening results (Table \ref{tab:pipelines}).
 
 # Software design
 
@@ -189,9 +188,8 @@ nf-core provides also pre-made configurations for more than 150 institutional co
 # Research impact statement
 
 nf-core/funcscan has an active user community of scientific users and developers on the public nf-core Slack and GitHub ([https://nf-co.re/join](https://nf-co.re/join)).
-For example, the pipeline received the contribution of the CAZyme screening from community members outside the original developer team.
-User discussions and support on the pipeline and on related research topics occur on the nf-core Slack workspace.
-This illustrates the public interest and proactive efforts from scientific users to use, maintain, and improve the pipeline.
+For example, community members outside the original developer team contributed to the addition of CAZyme screening to the pipeline. In addition, user discussions and support for the pipeline and related research topics occur on the nf-core Slack workspace.
+This illustrates both public interest and proactive efforts from scientific users to use, maintain, and improve the pipeline.
 The pipeline is also already actively being used in research, e.g., employed by @Tighe2024-fq, @Janak2026-ek, @Istanbullugil2026-fg, and @Liepa2026-sw.
 
 \begin{sidewaystable}
