@@ -80,7 +80,8 @@ nf-core/funcscan takes FASTA files as input, typically contigs or whole genome s
 
 The input samplesheet has to be a comma-separated file (`.csv`) with 2 (`sample`, and `fasta`), 4 (`sample`, `fasta`, `protein`, `gbk`), or 5 (`sample`, `fasta`, `protein`, `gbk`, `gff`) columns, and a header row as shown in the examples below.
 
-If you already have annotated contigs with peptide sequences and an annotation file in Genbank format (`.gbk.` or `.gbff`), you can supply these to the pipeline using the optional `protein` and `gbk` columns. If these additional columns are supplied, pipeline annotation (i.e. with bakta, prodigal, pyrodigal or prokka) will be skipped and your corresponding annotation files used instead.
+If you already have annotated contigs with peptide sequences and an annotation file in Genbank format (`.gbk.` or `.gbff`), you can supply these to the pipeline using the optional `protein` and `gbk` columns. If these additional columns are supplied, pipeline annotation (i.e. with bakta, prodigal, pyrodigal or prokka) will be skipped for these samples.
+Tools that read annotation files will use yours instead, but not all tools do (see [Input sequences per tool](#input-sequences-per-tool)).
 
 Additionally, you can supply a GFF format annotation file via the optional `gff` column. When provided alongside `protein` and `gbk`, this enables dbCAN CAZyme Gene Cluster (CGC) and substrate prediction steps, which require gene coordinate information in `.gff` format.
 
@@ -117,6 +118,23 @@ sample_2,/<path>/<to>/wastewater_metagenome_contigs_2.fasta.gz,/<path>/<to>/wast
 | `gff`     | Optional path to a pre-generated annotation file in GFF format (`.gff`) containing gene coordinate information of `fasta`, optionally gzipped. When provided alongside `protein` and `gbk`, enables dbCAN CGC and substrate prediction. Must be in NCBI_prok, prodigal, NCBI_euk, or JGI format. |
 
 An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
+
+### Input sequences per tool
+
+Some tools read annotated genes or proteins, while others only read the nucleotide sequences.
+This is the case both for annotation files supplied in the samplesheet and for annotation produced by the pipeline.
+
+| Step                 | Tools using the annotation                                    | Tools using the nucleotide sequences only |
+| -------------------- | ------------------------------------------------------------- | ----------------------------------------- |
+| ARG screening        | DeepARG (`protein`)                                           | ABRicate, AMRFinderPlus, fARGene, RGI     |
+| AMP screening        | AMPlify, ampir, hmmsearch (`protein`)                         | Macrel                                    |
+| BGC screening        | antiSMASH, DeepBGC (`gbk`), hmmsearch (`protein`)             | GECCO (sequences taken from `gbk`)        |
+| CAZyme screening     | run_dbCAN (`protein`, plus `gff` for CGC and substrate steps) |                                           |
+| Protein annotation   | InterProScan (`protein`)                                      |                                           |
+| Taxonomic assignment |                                                               | MMseqs2                                   |
+
+RGI, fARGene, Macrel and GECCO predict genes themselves.
+Their gene coordinates and identifiers can therefore differ from those in your annotation.
 
 :::danger
 We highly recommend performing quality control on input contigs before running the pipeline. You may not receive results for some tools if none of the contigs in a FASTA file reach certain thresholds. Check parameter documentation for relevant minimum contig parameters.

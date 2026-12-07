@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### `Fixed`
 
 - [#538](https://github.com/nf-core/funcscan/pull/538) Fixed sequence validation to handle `NaN` values in DRAMP database download. (by @hindrek)
+- [#568](https://github.com/nf-core/funcscan/pull/568) Documented which tools use the annotation and which only use the nucleotide sequences. (by @erikrikarddaniel)
 
 ### `Dependencies`
 
