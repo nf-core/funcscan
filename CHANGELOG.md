@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### `Fixed`
 
 - [#538](https://github.com/nf-core/funcscan/pull/538) Fixed sequence validation to handle `NaN` values in DRAMP database download. (by @hindrek)
+- [#XXX](https://github.com/nf-core/funcscan/pull/XXX) Fixed the taxonomy merge giving hits the taxonomy of other contigs and samples, which duplicated rows. Hits of samples without a taxonomy table are now kept. [#491](https://github.com/nf-core/funcscan/issues/491) (by @erikrikarddaniel)
 
 ### `Dependencies`
 

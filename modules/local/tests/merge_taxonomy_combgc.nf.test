@@ -1,0 +1,40 @@
+nextflow_process {
+
+    name "Test process: MERGE_TAXONOMY_COMBGC"
+    script "../merge_taxonomy_combgc.nf"
+    process "MERGE_TAXONOMY_COMBGC"
+    tag "modules"
+    tag "merge_taxonomy"
+
+    test("Each hit gets the taxonomy of its own sample and contig, once") {
+
+        when {
+            process {
+                '''
+                input[0] = channel.of('sample_id\\tcontig_id', 'Sample13\\t70', 'Sample1\\t7', 'Sample1\\t8')
+                    .collectFile(name: 'summary.tsv', newLine: true, sort: false)
+                // each sample has the same contig names and its own taxids
+                input[1] = channel.of(['Sample1', 100], ['Sample13', 200])
+                    .collectFile { sample, first ->
+                        def lines = ['1', '7', '70'].withIndex().collect { contig, i -> [contig, first + i, 'species', 'name', 'Bacteria'].join('\\t') }
+                        [sample + '.tsv', lines.join('\\n') + '\\n']
+                    }
+                    .collect()
+                '''
+            }
+        }
+
+        then {
+            def table = path(process.out.tsv[0]).readLines().collect { it.split('\t', -1) as List }
+            def merged = table.tail().collect { [table.head(), it].transpose().collectEntries() }
+            assertAll(
+                { assert process.success },
+                { assert merged.collect { [it.sample_id, it.contig_id, it.taxid] } == [
+                ['Sample13', '70', '202'],
+                ['Sample1', '7', '101'],
+                ['Sample1', '8', '']
+                ] }
+            )
+        }
+    }
+}

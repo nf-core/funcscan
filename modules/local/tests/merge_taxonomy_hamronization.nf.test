@@ -1,0 +1,44 @@
+nextflow_process {
+
+    name "Test process: MERGE_TAXONOMY_HAMRONIZATION"
+    script "../merge_taxonomy_hamronization.nf"
+    process "MERGE_TAXONOMY_HAMRONIZATION"
+    tag "modules"
+    tag "merge_taxonomy"
+
+    test("Each ARG hit gets the taxonomy of its own sample and contig, once") {
+
+        when {
+            process {
+                '''
+                input[0] = channel.of('analysis_software_name\\tinput_file_name\\tinput_sequence_id', 'abricate\\tSample13\\tk141_12', 'rgi\\tSample13.txt.rgi\\tk141_1', 'amrfinderplus\\tSample1.tsv.amrfinderplus\\tk141_7', 'deeparg\\tSample13.mapping.ARG.deeparg\\tk141_12_3', 'fargene\\tSample1_retrieved-genes-class_A-hmmsearched.out.fargene\\tasm_one_k141_1_seq1_1', 'deeparg\\tSample1.mapping.ARG.deeparg\\tPROKKA_00001', 'abricate\\tSample2\\tk141_1')
+                    .collectFile(name: 'summary.tsv', newLine: true, sort: false)
+                // each sample has the same contig names and its own taxids
+                input[1] = channel.of(['Sample1', 100], ['Sample13', 200])
+                    .collectFile { sample, first ->
+                        def lines = ['k141_1', 'k141_12', 'k141_7'].withIndex().collect { contig, i -> [contig, first + i, 'species', 'name', 'Bacteria'].join('\\t') }
+                        [sample + '.tsv', lines.join('\\n') + '\\n']
+                    }
+                    .collect()
+                '''
+            }
+        }
+
+        then {
+            def table = path(process.out.tsv[0]).readLines().collect { it.split('\t', -1) as List }
+            def merged = table.tail().collect { [table.head(), it].transpose().collectEntries() }
+            assertAll(
+                { assert process.success },
+                { assert merged.collect { [it.sample_id, it.contig_id, it.taxid] } == [
+                ['Sample13', 'k141_12', '201'],
+                ['Sample13.txt.rgi', 'k141_1', '200'],
+                ['Sample1.tsv.amrfinderplus', 'k141_7', '102'],
+                ['Sample13.mapping.ARG.deeparg', 'k141_12_3', '201'],
+                ['Sample1_retrieved-genes-class_A-hmmsearched.out.fargene', 'asm_one_k141_1_seq1_1', '100'],
+                ['Sample1.mapping.ARG.deeparg', 'PROKKA_00001', ''],
+                ['Sample2', 'k141_1', '']
+                ] }
+            )
+        }
+    }
+}
