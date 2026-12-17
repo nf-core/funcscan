@@ -58,7 +58,18 @@ nextflow_pipeline {
                 { assert snapshot (
                     file("$outputDir/reports/ampcombi2/sample_2/sample_2_ampcombi.tsv").text.contains("PROKKA_00119"),
                 ).match("ampcombi") },
-                { assert new File("$outputDir/reports/ampcombi2/ampcombi_complete_summary_taxonomy.tsv.gz").exists() },
+                // Taxonomy merge: AMPcombi reports Prokka's renamed contig IDs (PROKKA_*), which do not
+                // exist in the taxonomy classification (run on the original, pre-annotation contigs).
+                // Every PROKKA_*-named hit must still resolve to a real taxonomy via contig_id_mapping.py.
+                {
+                    def lines = new java.util.zip.GZIPInputStream(new java.io.FileInputStream("$outputDir/reports/ampcombi2/ampcombi_complete_summary_taxonomy.tsv.gz")).text.readLines()
+                    def header = lines[0].split('\t').toList()
+                    def contigIdx = header.findIndexOf { it == 'contig_id' }
+                    def taxaIdx = header.findIndexOf { it == 'scientific_name' }
+                    def renamedRows = lines.drop(1).collect { it.split('\t', -1) }.findAll { it[contigIdx].startsWith('PROKKA_') }
+                    assert !renamedRows.isEmpty()
+                    assert renamedRows.every { it[taxaIdx] }
+                },
 
                 // RGI
                 { assert snapshot (

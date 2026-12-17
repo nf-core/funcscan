@@ -43,6 +43,7 @@ ampcombi_parser = subparsers.add_parser('ampcombi_taxa')
 ampcombi_parser.add_argument("--ampcombi", dest="amp", nargs='?', help="Enter the path to the ampcombi_complete_summary.tsv' \n (default: %(default)s)",
                     type=str, default='ampcombi_complete_summary.csv')
 ampcombi_parser.add_argument("--taxonomy", dest="taxa1", nargs='+', help="Enter the list of taxonomy files for all samples. ")
+ampcombi_parser.add_argument("--contig_id_map", dest="contig_id_map1", nargs='*', default=[], help="Enter the list of contig_id_mapping.py output files for all samples. ")
 
 #########################################
 # SUBPARSER: COMBGC
@@ -52,6 +53,7 @@ combgc_parser = subparsers.add_parser('combgc_taxa')
 combgc_parser.add_argument("--combgc", dest="bgc", nargs='?', help="Enter the path to the combgc_complete_summary.tsv' \n (default: %(default)s)",
                     type=str, default='combgc_complete_summary.csv')
 combgc_parser.add_argument("--taxonomy", dest="taxa2", nargs='+', help="Enter the list of taxonomy files for all samples. ")
+combgc_parser.add_argument("--contig_id_map", dest="contig_id_map2", nargs='*', default=[], help="Enter the list of contig_id_mapping.py output files for all samples. ")
 
 #########################################
 # SUBPARSER: HAMRONIZATION
@@ -61,6 +63,7 @@ hamronization_parser = subparsers.add_parser('hamronization_taxa')
 hamronization_parser.add_argument("--hamronization", dest="arg", nargs='?', help="Enter the path to the hamronization_complete_summary.tsv' \n (default: %(default)s)",
                     type=str, default='hamronization_complete_summary.csv')
 hamronization_parser.add_argument("--taxonomy", dest="taxa3",nargs='+', help="Enter the list of taxonomy files for all samples. ")
+hamronization_parser.add_argument("--contig_id_map", dest="contig_id_map3", nargs='*', default=[], help="Enter the list of contig_id_mapping.py output files for all samples. ")
 
 #########################################
 # TAXONOMY
@@ -96,6 +99,32 @@ def reformat_mmseqs_taxonomy(mmseqs_taxonomy):
     mmseqs2_df.insert(0, 'sample_id', filename)
     return mmseqs2_df
 
+def add_annotation_contig_id(taxa_df, contig_id_map_files):
+    """_summary_
+    Adds an 'annotation_contig_id' column to the taxonomy table: the contig ID
+    the annotation tool (e.g. Prokka) assigned, where that differs from the
+    original contig ID the taxonomy was classified on (see contig_id_mapping.py).
+
+    Without a mapping (e.g. no annotation tool was run, or it does not rename
+    contigs), the annotation contig ID is assumed identical to the original one.
+
+    Args:
+        taxa_df (data frame): combined taxonomy table, with a 'sample_id' and 'contig_id' column
+        contig_id_map_files (list): contig_id_mapping.py output files, one per sample
+
+    Returns:
+        data frame: taxa_df with an added 'annotation_contig_id' column
+    """
+    if not contig_id_map_files:
+        taxa_df['annotation_contig_id'] = taxa_df['contig_id']
+        return taxa_df
+
+    contig_id_map_df = pd.concat([pd.read_csv(file, sep='\t') for file in contig_id_map_files], ignore_index=True)
+    merged_df = pd.merge(taxa_df, contig_id_map_df, on=['sample_id', 'contig_id'], how='left')
+    # Samples without an annotation tool run (e.g. pre-annotated input) have no mapping entry
+    merged_df['annotation_contig_id'] = merged_df['annotation_contig_id'].fillna(merged_df['contig_id'])
+    return merged_df
+
 #########################################
 # FUNCTION: AMPCOMBI
 #########################################
@@ -117,6 +146,7 @@ def ampcombi_taxa(args):
     # assign input args to variables
     ampcombi = args.amp
     taxa_list = args.taxa1
+    contig_id_map_list = args.contig_id_map1
 
     # prepare the taxonomy files
     taxa_df = pd.DataFrame()
@@ -124,6 +154,10 @@ def ampcombi_taxa(args):
     for file in taxa_list: # list of taxa files ['','']
         df = reformat_mmseqs_taxonomy(file)
         taxa_df = pd.concat([taxa_df, df])
+    # AMPcombi reports contig IDs as renamed by the annotation tool (e.g. Prokka),
+    # which can differ from the contig IDs taxonomy was classified on.
+    taxa_df = add_annotation_contig_id(taxa_df, contig_id_map_list)
+    taxa_df = taxa_df.rename(columns={'contig_id': 'contig_id_original'})
 
     # filter the tool df
     tool_df = pd.read_csv(ampcombi, sep='\t')
@@ -137,10 +171,10 @@ def ampcombi_taxa(args):
         subset_tool = tool_df[tool_df['sample_id'].str.contains(sampleID, na=False)]
         # subset taxa
         subset_taxa = taxa_df[taxa_df['sample_id'].str.contains(sampleID, na=False)]
-        # merge
-        subset_df = pd.merge(subset_tool, subset_taxa, on='contig_id', how='left')
+        # merge on the annotation tool's contig ID, which is what AMPcombi reports
+        subset_df = pd.merge(subset_tool, subset_taxa, left_on='contig_id', right_on='annotation_contig_id', how='left')
         # cleanup the table
-        columnsremove = ['sample_id_y']
+        columnsremove = ['sample_id_y', 'annotation_contig_id']
         subset_df.drop(columnsremove, axis=1, inplace=True)
         subset_df.rename(columns={'sample_id_x':'sample_id'},inplace=True)
         # append in the combined_df
@@ -172,6 +206,7 @@ def combgc_taxa(args):
     # assign input args to variables
     combgc = args.bgc
     taxa_list = args.taxa2
+    contig_id_map_list = args.contig_id_map2
 
     # prepare the taxonomy files
     taxa_df = pd.DataFrame()
@@ -179,6 +214,10 @@ def combgc_taxa(args):
     for file in taxa_list: # list of taxa files ['','']
         df = reformat_mmseqs_taxonomy(file)
         taxa_df = pd.concat([taxa_df, df])
+    # comBGC reports contig IDs as renamed by the annotation tool (e.g. Prokka),
+    # which can differ from the contig IDs taxonomy was classified on.
+    taxa_df = add_annotation_contig_id(taxa_df, contig_id_map_list)
+    taxa_df = taxa_df.rename(columns={'contig_id': 'contig_id_original'})
 
     # filter the tool df
     tool_df = pd.read_csv(combgc, sep='\t')
@@ -195,10 +234,10 @@ def combgc_taxa(args):
         subset_tool = tool_df[tool_df['sample_id'].str.contains(sampleID, na=False)]
         # subset taxa
         subset_taxa = taxa_df[taxa_df['sample_id'].str.contains(sampleID, na=False)]
-        # merge
-        subset_df = pd.merge(subset_tool, subset_taxa, on='contig_id', how='left')
+        # merge on the annotation tool's contig ID, which is what comBGC reports
+        subset_df = pd.merge(subset_tool, subset_taxa, left_on='contig_id', right_on='annotation_contig_id', how='left')
         # cleanup the table
-        columnsremove = ['sample_id_y']
+        columnsremove = ['sample_id_y', 'annotation_contig_id']
         subset_df.drop(columnsremove, axis=1, inplace=True)
         subset_df.rename(columns={'sample_id_x':'sample_id'},inplace=True)
         # append in the combined_df
@@ -229,6 +268,7 @@ def hamronization_taxa(args):
     # assign input args to variables
     hamronization = args.arg
     taxa_list = args.taxa3
+    contig_id_map_list = args.contig_id_map3
 
     # prepare the taxonomy files
     taxa_df = pd.DataFrame()
@@ -236,6 +276,11 @@ def hamronization_taxa(args):
     for file in taxa_list: # list of taxa files ['','']
         df = reformat_mmseqs_taxonomy(file)
         taxa_df = pd.concat([taxa_df, df])
+    # Tools that call genes directly from contigs (AMRfinderplus, fARGene, RGI,
+    # ABRicate) report the original contig ID, but DeepARG reports a locus tag
+    # built from the annotation tool's (e.g. Prokka) renamed contig ID. Carry
+    # both IDs so matching below can fall back to whichever namespace applies.
+    taxa_df = add_annotation_contig_id(taxa_df, contig_id_map_list)
 
     # filter the tool df
     tool_df = pd.read_csv(hamronization, sep='\t')
@@ -257,6 +302,7 @@ def hamronization_taxa(args):
         # ensure strings
         subset_tool['contig_id'] = subset_tool['contig_id'].astype(str)
         subset_taxa['contig_id'] = subset_taxa['contig_id'].astype(str)
+        subset_taxa['annotation_contig_id'] = subset_taxa['annotation_contig_id'].astype(str)
         # rename columns to avoid dropping of mutual ones
         rename_dict = {col: f"{col}_taxa" for col in subset_taxa.columns if col in subset_tool.columns}
         subset_taxa = subset_taxa.rename(columns=rename_dict)
@@ -266,7 +312,12 @@ def hamronization_taxa(args):
         # iterate and find all matches
         for _, tool_row in subset_tool.iterrows():
             tool_contig_id = tool_row['contig_id']
-            matches = subset_taxa[subset_taxa['contig_id_taxa'].apply(lambda x: str(x) in tool_contig_id)]
+            # Tools reporting the original contig ID match contig_id_taxa directly;
+            # DeepARG's locus tags embed the annotation tool's renamed contig ID instead.
+            matches = subset_taxa[
+                subset_taxa['contig_id_taxa'].apply(lambda x: str(x) in tool_contig_id)
+                | subset_taxa['annotation_contig_id'].apply(lambda x: str(x) in tool_contig_id)
+            ]
             # if match, merge row
             if not matches.empty:
                 for _, taxa_row in matches.iterrows():

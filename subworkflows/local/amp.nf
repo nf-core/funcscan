@@ -20,6 +20,7 @@ workflow AMP {
     fastas // tuple val(meta), path(contigs)
     faas // tuple val(meta), path(PROKKA/PRODIGAL.out.faa)
     tsvs // tuple val(meta), path(MMSEQS_CREATETSV.out.tsv)
+    contig_id_maps // tuple val(meta), path(CONTIG_ID_MAPPING.out.tsv)
     gbks // tuple val(meta), path(ANNOTATION_ANNOTATION_TOOL.out.gbk)
     tsvs_interpro // tuple val(meta), path(INTERPROSCAN.out.tsv)'
 
@@ -152,8 +153,9 @@ workflow AMP {
     }
     else if (params.run_taxa_classification && ch_ampcombi_complete != null) {
         ch_mmseqs_taxonomy_list = tsvs.map { tsv -> tsv[1] }.collect()
+        ch_contig_id_map_list = contig_id_maps.map { tsv -> tsv[1] }.collect().ifEmpty([])
 
-        MERGE_TAXONOMY_AMPCOMBI(AMPCOMBI2_CLUSTER.out.cluster_tsv, ch_mmseqs_taxonomy_list)
+        MERGE_TAXONOMY_AMPCOMBI(AMPCOMBI2_CLUSTER.out.cluster_tsv, ch_mmseqs_taxonomy_list, ch_contig_id_map_list)
         ch_versions = ch_versions.mix(MERGE_TAXONOMY_AMPCOMBI.out.versions)
 
         ch_tabix_input = channel.of(['id': 'ampcombi_complete_summary_taxonomy'])
