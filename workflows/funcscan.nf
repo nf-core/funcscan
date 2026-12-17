@@ -26,6 +26,7 @@ include { ARG                             } from '../subworkflows/local/arg'
 include { BGC                             } from '../subworkflows/local/bgc'
 include { CAZYME                          } from '../subworkflows/local/cazyme'
 include { TAXA_CLASS                      } from '../subworkflows/local/taxa_class'
+include { CONTIG_ID_MAPPING               } from '../modules/local/contig_id_mapping'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -131,13 +132,37 @@ workflow FUNCSCAN {
             .join(ANNOTATION.out.faa)
             .join(ANNOTATION.out.gff)
             .join(ANNOTATION.out.gbk)
+
+        // Prokka and Bakta can rename or drop contigs, so hits reported against their
+        // output no longer share contig IDs with the taxonomy classification, which runs
+        // on the original, pre-annotation contigs. Build the lookup table that bridges
+        // the two naming schemes by matching sequence content between the original FASTA
+        // and the annotation tool's own whole-contig FASTA/GBK output.
+        //
+        // Prodigal/Pyrodigal never rename contigs, and their 'fna' output is gene-level
+        // (one record per predicted CDS, not per contig), so it isn't suitable for this
+        // same matching - and isn't needed, since their GBK/GFF hits already carry the
+        // original contig ID.
+        if (params.run_taxa_classification && params.annotation_tool in ['prokka', 'bakta']) {
+            CONTIG_ID_MAPPING(ch_input_for_annotation.join(ANNOTATION.out.fna).join(ANNOTATION.out.gbk))
+            ch_versions = ch_versions.mix(CONTIG_ID_MAPPING.out.versions)
+            ch_contig_id_map = CONTIG_ID_MAPPING.out.tsv
+        }
+        else {
+            ch_contig_id_map = channel.empty()
+        }
     }
     else {
         ch_new_annotation = ch_intermediate_input.fastas
+        ch_contig_id_map = channel.empty()
     }
 
     // Mix back the preannotated samples with the newly annotated ones
     ch_new_annotation_short = ch_new_annotation.filter { meta, fasta, faa, gff, gbk -> meta.category != 'long' }
+
+    // BGC screening annotates a separate 'long'-contig-only copy of each sample (see above),
+    // so it gets its own independent contig ID mapping, distinct from the one for the full contig set.
+    ch_contig_id_map_short = ch_contig_id_map.filter { meta, tsv -> meta.category != 'long' }
 
     // Add gff_type to meta for cazyme screening
     if ((params.run_cazyme_screening && !params.cazyme_skip_dbcan && (!params.dbcan_skip_cgc || !params.dbcan_skip_substrate)) && params.annotation_tool in ['pyrodigal', 'prodigal', 'prokka', 'bakta']) {
@@ -171,6 +196,8 @@ workflow FUNCSCAN {
                 gffs: [meta, gff]
                 gbks: [meta, gbk]
             }
+
+        ch_contig_id_map_long = ch_contig_id_map.filter { meta, tsv -> meta.category == 'long' }
     }
 
     /*
@@ -245,6 +272,7 @@ workflow FUNCSCAN {
                 !file.isEmpty()
             },
             ch_taxonomy_tsv,
+            ch_contig_id_map_short,
             ch_prepped_input.gbks,
             ch_interproscan_tsv,
         )
@@ -265,6 +293,7 @@ workflow FUNCSCAN {
                 }
                 !file.isEmpty()
             },
+            ch_contig_id_map_short,
             ch_prepped_input.gbks,
             ch_interproscan_tsv,
         )
@@ -280,6 +309,7 @@ workflow FUNCSCAN {
                 ch_prepped_input.fastas,
                 [],
                 ch_taxonomy_tsv,
+                ch_contig_id_map_short,
             )
         }
         else {
@@ -292,6 +322,7 @@ workflow FUNCSCAN {
                     !file.isEmpty()
                 },
                 ch_taxonomy_tsv,
+                ch_contig_id_map_short,
             )
         }
         ch_versions = ch_versions.mix(ARG.out.versions)
@@ -307,6 +338,7 @@ workflow FUNCSCAN {
                     }
                     !file.isEmpty()
                 },
+                ch_contig_id_map_short,
             )
         }
         else {
@@ -324,6 +356,7 @@ workflow FUNCSCAN {
                     }
                     !file.isEmpty()
                 },
+                ch_contig_id_map_short,
             )
         }
         ch_versions = ch_versions.mix(ARG.out.versions)
@@ -348,6 +381,7 @@ workflow FUNCSCAN {
                 !file.isEmpty()
             },
             ch_taxonomy_tsv,
+            ch_contig_id_map_long,
         )
         ch_versions = ch_versions.mix(BGC.out.versions)
     }
@@ -372,6 +406,7 @@ workflow FUNCSCAN {
                 }
                 !file.isEmpty()
             },
+            ch_contig_id_map_long,
         )
         ch_versions = ch_versions.mix(BGC.out.versions)
     }

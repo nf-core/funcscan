@@ -58,7 +58,22 @@ nextflow_pipeline {
                 { assert snapshot (
                     file("$outputDir/reports/ampcombi2/sample_2/sample_2_ampcombi.tsv").text.contains("NODE_515831_length_303_cov_1.532258_1"),
                 ).match("ampcombi") },
-                { assert new File("$outputDir/reports/ampcombi2/ampcombi_complete_summary_taxonomy.tsv.gz").exists() },
+                // Taxonomy merge: Pyrodigal never renames contigs, and CONTIG_ID_MAPPING is skipped
+                // entirely for it (its own 'fna' output is gene-level, not whole-contig, so it isn't
+                // wired into contig_id_mapping.py at all - see workflows/funcscan.nf). Taxonomy must
+                // still resolve via merge_taxonomy.py's identity fallback for the large majority of hits
+                // (a handful of short contigs are genuinely unclassified by mmseqs2 in this dataset).
+                {
+                    def lines = new java.util.zip.GZIPInputStream(new java.io.FileInputStream("$outputDir/reports/ampcombi2/ampcombi_complete_summary_taxonomy.tsv.gz")).text.readLines()
+                    def header = lines[0].split('\t').toList()
+                    def contigIdx = header.findIndexOf { it == 'contig_id' }
+                    def originalIdx = header.findIndexOf { it == 'contig_id_original' }
+                    def taxaIdx = header.findIndexOf { it == 'scientific_name' }
+                    def rows = lines.drop(1).collect { it.split('\t', -1) }
+                    assert !rows.isEmpty()
+                    assert rows.every { it[contigIdx] == it[originalIdx] }
+                    assert rows.count { it[taxaIdx] } > rows.size() * 0.9
+                },
 
                 // RGI
                 { assert snapshot (
@@ -93,6 +108,21 @@ nextflow_pipeline {
                     path("$outputDir/bgc/gecco/sample_2/sample_2.genes.tsv").text.contains("sequence_id"),
                     path("$outputDir/bgc/gecco/sample_2/sample_2.features.tsv").text.contains("cluster_probability")
                 ).match("gecco") },
+
+                // comBGC taxonomy merge: this is the one taxonomy test where BGC screening actually
+                // produces hits to merge (prokka/bakta's taxonomy test datasets yield none), so it's
+                // the only coverage of bgc.nf's contig_id_map wiring into merge_taxonomy_combgc.nf.
+                {
+                    def lines = new java.util.zip.GZIPInputStream(new java.io.FileInputStream("$outputDir/reports/combgc/combgc_complete_summary_taxonomy.tsv.gz")).text.readLines()
+                    def header = lines[0].split('\t').toList()
+                    def contigIdx = header.findIndexOf { it == 'contig_id' }
+                    def originalIdx = header.findIndexOf { it == 'contig_id_original' }
+                    def taxaIdx = header.findIndexOf { it == 'scientific_name' }
+                    def rows = lines.drop(1).collect { it.split('\t', -1) }
+                    assert !rows.isEmpty()
+                    assert rows.every { it[contigIdx] == it[originalIdx] }
+                    assert rows.every { it[taxaIdx] }
+                },
 
                 // hmmsearch (BGC)
                 { assert new File("$outputDir/bgc/hmmer_hmmsearch/sample_2/sample_2_ToyB.txt.gz").exists() }

@@ -22,6 +22,7 @@ workflow BGC {
     faas // tuple val(meta), path(<ANNO_TOOL>.out.faa)
     gbks // tuple val(meta), path(<ANNO_TOOL>.out.gbk)
     tsvs // tuple val(meta), path(MMSEQS_CREATETSV.out.tsv)
+    contig_id_maps // tuple val(meta), path(CONTIG_ID_MAPPING.out.tsv)
 
     main:
     ch_versions = channel.empty()
@@ -203,7 +204,8 @@ workflow BGC {
     if (params.run_taxa_classification) {
 
         ch_mmseqs_taxonomy_list = tsvs.map { it[1] }.collect()
-        MERGE_TAXONOMY_COMBGC(ch_combgc_summaries, ch_mmseqs_taxonomy_list)
+        ch_contig_id_map_list = contig_id_maps.map { it[1] }.collect().ifEmpty([])
+        MERGE_TAXONOMY_COMBGC(ch_combgc_summaries, ch_mmseqs_taxonomy_list, ch_contig_id_map_list)
         ch_versions = ch_versions.mix(MERGE_TAXONOMY_COMBGC.out.versions)
 
         ch_tabix_input = channel.of(['id': 'combgc_complete_summary_taxonomy'])

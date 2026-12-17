@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### `Fixed`
 
 - [#538](https://github.com/nf-core/funcscan/pull/538) Fixed sequence validation to handle `NaN` values in DRAMP database download. (by @hindrek)
+- [#570](https://github.com/nf-core/funcscan/issues/570) Fixed AMP, BGC, and DeepARG hits getting no taxonomy when the annotation tool (e.g. Prokka) renames or drops contigs, by mapping original contig IDs to annotation-tool contig IDs before merging taxonomy. (by @brovolia)
 
 ### `Dependencies`
 

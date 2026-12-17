@@ -28,6 +28,7 @@ workflow ARG {
     fastas // tuple val(meta), path(contigs)
     annotations
     tsvs // tuple val(meta), path(MMSEQS_CREATETSV.out.tsv)
+    contig_id_maps // tuple val(meta), path(CONTIG_ID_MAPPING.out.tsv)
 
     main:
     ch_versions = channel.empty()
@@ -198,7 +199,8 @@ workflow ARG {
     if (params.run_taxa_classification) {
 
         ch_mmseqs_taxonomy_list = tsvs.map { it[1] }.collect()
-        MERGE_TAXONOMY_HAMRONIZATION(HAMRONIZATION_SUMMARIZE.out.tsv, ch_mmseqs_taxonomy_list)
+        ch_contig_id_map_list = contig_id_maps.map { it[1] }.collect().ifEmpty([])
+        MERGE_TAXONOMY_HAMRONIZATION(HAMRONIZATION_SUMMARIZE.out.tsv, ch_mmseqs_taxonomy_list, ch_contig_id_map_list)
         ch_versions = ch_versions.mix(MERGE_TAXONOMY_HAMRONIZATION.out.versions)
 
         ch_tabix_input = channel.of(['id': 'hamronization_combined_report'])
