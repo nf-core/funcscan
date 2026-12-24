@@ -1,11 +1,14 @@
 /*
-    Run rundbcan screening tools
+    Run CAZyme screening tools (dbCAN, CAALM)
 */
 
 include { RUNDBCAN_DATABASE         } from '../../modules/nf-core/rundbcan/database/main'
 include { RUNDBCAN_CAZYMEANNOTATION } from '../../modules/nf-core/rundbcan/cazymeannotation/main'
 include { RUNDBCAN_EASYCGC          } from '../../modules/nf-core/rundbcan/easycgc/main'
 include { RUNDBCAN_EASYSUBSTRATE    } from '../../modules/nf-core/rundbcan/easysubstrate/main'
+include { SEQKIT_REPLACE as SEQKIT_REPLACE_CAALM } from '../../modules/nf-core/seqkit/replace/main'
+include { CAALM_DOWNLOADMODELS      } from '../../modules/nf-core/caalm/downloadmodels/main'
+include { CAALM_CAALM               } from '../../modules/nf-core/caalm/caalm/main'
 
 
 workflow CAZYME {
@@ -71,5 +74,27 @@ workflow CAZYME {
                 )
             }
         }
+    }
+
+    // CAALM
+    if (!params.cazyme_skip_caalm) {
+        // Models: local folder with level0/, level1/, level2/ or download from HuggingFace
+        if (params.cazyme_caalm_db) {
+            ch_caalm_models = channel.value([
+                file("${params.cazyme_caalm_db}/level0", checkIfExists: true),
+                file("${params.cazyme_caalm_db}/level1", checkIfExists: true),
+                file("${params.cazyme_caalm_db}/level2", checkIfExists: true),
+            ])
+        }
+        else {
+            CAALM_DOWNLOADMODELS()
+            ch_caalm_models = CAALM_DOWNLOADMODELS.out.models
+        }
+
+        // CAALM removes '.' but not trailing stop-codon '*' (prodigal, pre-annotated FAAs,
+        // --annotation_pyrodigal_usespecialstopcharacter), which ESM would read as an unknown token
+        SEQKIT_REPLACE_CAALM(faas, '')
+
+        CAALM_CAALM(SEQKIT_REPLACE_CAALM.out.fastx, ch_caalm_models)
     }
 }

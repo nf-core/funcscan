@@ -112,6 +112,10 @@
 
   > Zheng, J., Ge, Q., Yan, Y., Zhang, X., Huang, L., Yin Y. (2023). dbCAN3: automated carbohydrate-active enzyme and substrate annotation. Nucleic Acids Research, (51,W1) W115–W121. [DOI: 10.1093/nar/gkad328](https://doi.org/10.1093/nar/gkad328)
 
+- [CAALM](https://github.com/lczong/CAALM)
+
+  > Zong, L. (2026). _CAALM: Carbohydrate Activity Annotation with protein Language Models_ (Version 1.0.0) [Computer software]. GitHub. [https://github.com/lczong/CAALM](https://github.com/lczong/CAALM)
+
 - [SeqKit](https://bioinf.shenwei.me/seqkit/)
 
   > Shen, W., Sipos, B., & Zhao, L. (2024). SeqKit2: A Swiss army knife for sequence and alignment processing. iMeta, e191. [https://doi.org/10.1002/imt2.191](https://doi.org/10.1002/imt2.191)

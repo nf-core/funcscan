@@ -1586,6 +1586,33 @@
             },
             "fa_icon": "fas fa-angle-double-right"
         },
+        "cazyme_caalm": {
+            "title": "CAALM",
+            "type": "object",
+            "description": "Carbohydrate-active enzyme annotation with protein language models (ESM embeddings and FAISS nearest-neighbour search).\n\nFor more information check the CAALM [documentation](https://github.com/lczong/CAALM).",
+            "default": "",
+            "properties": {
+                "cazyme_skip_caalm": {
+                    "type": "boolean",
+                    "description": "Skip CAALM during the CAZyme screening.",
+                    "help_text": "CAALM runs by default when `--run_cazyme_screening` is set. It needs about 2.75 GB of models (downloaded from HuggingFace unless `--cazyme_caalm_db` is given) and is slow on CPU; use `-profile gpu` to run it on a GPU.",
+                    "fa_icon": "fas fa-ban"
+                },
+                "cazyme_caalm_db": {
+                    "type": "string",
+                    "fa_icon": "fas fa-database",
+                    "description": "Path to a local CAALM models folder containing `level0/`, `level1/` and `level2/`.",
+                    "help_text": "If not given, the models are downloaded from HuggingFace ([lczong/CAALM](https://huggingface.co/lczong/CAALM)). Use `--save_db` once to keep them in `<outdir>/databases/caalm/models/` and reuse that folder. More details can be found in the CAALM [documentation](https://github.com/lczong/CAALM)."
+                },
+                "cazyme_caalm_saveembeddings": {
+                    "type": "boolean",
+                    "description": "Save CAALM level 0, 1 and 2 protein embeddings (`.npy`).",
+                    "help_text": "Save the protein embeddings computed at each CAALM level, e.g. for downstream clustering. More details can be found in the CAALM [documentation](https://github.com/lczong/CAALM).\n\n>  Modifies tool parameter(s):\n> - caalm `--save-level0-embeddings`\n> - caalm `--save-level1-embeddings`\n> - caalm `--save-level2-embeddings`",
+                    "fa_icon": "fas fa-save"
+                }
+            },
+            "fa_icon": "fas fa-angle-double-right"
+        },
         "institutional_config_options": {
             "title": "Institutional config options",
             "type": "object",
@@ -1833,6 +1860,9 @@
         },
         {
             "$ref": "#/$defs/cazyme_dbcan"
+        },
+        {
+            "$ref": "#/$defs/cazyme_caalm"
         },
         {
             "$ref": "#/$defs/institutional_config_options"

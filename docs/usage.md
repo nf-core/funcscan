@@ -649,6 +649,21 @@ Replace `<path/to/your/db>` with your preferred directory path for storing the d
 Once the database download is complete, the files are ready for use with the `run_dbcan` tool without additional configurations or modifications.
 Supply the parameter `--cazyme_dbcan_db <path/to/your/db>` to use the downloaded database with nf-core/funcscan.
 
+### CAALM
+
+[CAALM](https://github.com/lczong/CAALM) runs by default as part of the CAZyme screening (`--run_cazyme_screening`). To deactivate it, supply `--cazyme_skip_caalm`.
+It needs about 2.75 GB of models from HuggingFace ([lczong/CAALM](https://huggingface.co/lczong/CAALM)), split into `level0/`, `level1/` and `level2/`.
+By default the pipeline downloads them on every run. To download them once, run the pipeline with `--save_db` and reuse `<outdir>/databases/caalm/models/`, or download them yourself:
+
+```bash
+python -c "from huggingface_hub import snapshot_download; snapshot_download('lczong/CAALM', local_dir='caalm_models')"
+```
+
+Then supply `--cazyme_caalm_db <path/to/caalm_models>`.
+
+CAALM is slow on CPU. Use `-profile gpu` to run it on a GPU.
+Supply `--cazyme_caalm_saveembeddings` to also save the protein embeddings of each level.
+
 ## Updating the pipeline
 
 When you run the below command, Nextflow automatically pulls the pipeline code from GitHub and stores it as a cached version. When running the pipeline after this, it will always use the cached version if available - even if the pipeline has been updated since. To make sure that you're running the latest version of the pipeline, make sure that you regularly update the cached version of the pipeline:

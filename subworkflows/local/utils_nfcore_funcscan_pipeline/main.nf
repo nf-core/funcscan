@@ -262,6 +262,7 @@ def toolCitationText() {
     def cazyme_text = [
         "The following carbohydrate-active enzymes (CAZymes) screening tools were used:",
         !params.cazyme_skip_dbcan ? "dbCAN3 (Zheng, et al. 2023)," : "",
+        !params.cazyme_skip_caalm ? "CAALM (Zong 2026)," : "",
     ].join(' ').replaceAll(', +.', ".").trim()
 
     def postprocessing_text = "Run statistics were reported using MultiQC (Ewels et al. 2016)."
@@ -319,7 +320,8 @@ def toolBibliographyText() {
     ].join(' ').replaceAll(', +.', ".").trim()
 
     def cazyme_text = [
-        !params.cazyme_skip_dbcan ? '<li>Zheng, J., Ge, Q., Yan, Y., Zhang, X., Huang, L., Yin Y. (2023). dbCAN3: automated carbohydrate-active enzyme and substrate annotation. Nucleic Acids Research, 51(W1), W115–W121. DOI: <a href="https://doi.org/10.1093/nar/gkad328">10.1093/nar/gkad328</a></li>' : ""
+        !params.cazyme_skip_dbcan ? '<li>Zheng, J., Ge, Q., Yan, Y., Zhang, X., Huang, L., Yin Y. (2023). dbCAN3: automated carbohydrate-active enzyme and substrate annotation. Nucleic Acids Research, 51(W1), W115–W121. DOI: <a href="https://doi.org/10.1093/nar/gkad328">10.1093/nar/gkad328</a></li>' : "",
+        !params.cazyme_skip_caalm ? '<li>Zong, L. (2026). CAALM: Carbohydrate Activity Annotation with protein Language Models (Version 1.0.0) [Computer software]. GitHub. <a href="https://github.com/lczong/CAALM">https://github.com/lczong/CAALM</a></li>' : "",
     ].join(' ').replaceAll(', +.', ".").trim()
 
     def postprocessing_text = '<li>Ewels, P., Magnusson, M., Lundin, S., & Käller, M. (2016). MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics , 32(19), 3047–3048. DOI: <a href="https://doi.org/10.1093/bioinformatics/btw354">https://doi.org/10.1093/bioinformatics/btw354</a></li>'

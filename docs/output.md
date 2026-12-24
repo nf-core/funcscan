@@ -7,11 +7,11 @@ The output of nf-core/funcscan provides reports for each of the functional group
 - **antibiotic resistance genes** (tools: [ABRicate](https://github.com/tseemann/abricate), [AMRFinderPlus](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder), [DeepARG](https://bitbucket.org/gusphdproj/deeparg-ss/src/master), [fARGene](https://github.com/fannyhb/fargene), [RGI](https://card.mcmaster.ca/analyze/rgi) - summarised by [hAMRonization](https://github.com/pha4ge/hAMRonization). Results from ABRicate, AMRFinderPlus, and DeepARG are normalised to [ARO](https://obofoundry.org/ontology/aro.html) by [argNorm](https://github.com/BigDataBiology/argNorm).)
 - **antimicrobial peptides** (tools: [Macrel](https://github.com/BigDataBiology/macrel), [AMPlify](https://github.com/bcgsc/AMPlify), [ampir](https://ampir.marine-omics.net), [hmmsearch](http://hmmer.org) - summarised by [AMPcombi](https://github.com/paleobiotechnology/AMPcombi))
 - **biosynthetic gene clusters** (tools: [antiSMASH](https://docs.antismash.secondarymetabolites.org), [DeepBGC](https://github.com/Merck/deepbgc), [GECCO](https://gecco.embl.de), [hmmsearch](http://hmmer.org), [BiGSLiCE](https://github.com/medema-group/bigslice) - summarised by [comBGC](#combgc))
-- **carbohydrate-active enzymes (CAZymes)**, CAZyme gene clusters and substrates (tools: [run_dbcan](https://github.com/bcb-unl/run_dbcan))
+- **carbohydrate-active enzymes (CAZymes)**, CAZyme gene clusters and substrates (tools: [run_dbcan](https://github.com/bcb-unl/run_dbcan), [CAALM](https://github.com/lczong/CAALM))
 
 As a general workflow, we recommend to first look at the summary reports ([ARGs](#hamronization), [AMPs](#ampcombi), [BGCs](#combgc)), to get a general overview of what hits have been found across all the tools of each functional group. After which, you can explore the specific output directories of each tool to get more detailed information about each result. The tool-specific output directories also includes the output from the functional annotation steps of either [prokka](https://github.com/tseemann/prokka), [pyrodigal](https://github.com/althonos/pyrodigal), [prodigal](https://github.com/hyattpd/Prodigal), or [Bakta](https://github.com/oschwengers/bakta) if the `--save_annotations` flag was set. Additionally, taxonomic classifications from [MMseqs2](https://github.com/soedinglab/MMseqs2) are saved if the `--taxa_classification_mmseqs_db_savetmp` and `--taxa_classification_mmseqs_taxonomy_savetmp` flags are set.
 
-Similarly, all downloaded databases are saved (i.e. from [MMseqs2](https://github.com/soedinglab/MMseqs2), [antiSMASH](https://docs.antismash.secondarymetabolites.org), [AMRFinderPlus](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder), [Bakta](https://github.com/oschwengers/bakta), [DeepARG](https://bitbucket.org/gusphdproj/deeparg-ss/src/master), [RGI](https://github.com/arpcard/rgi), [AMPcombi](https://github.com/paleobiotechnology/AMPcombi), and/or [run_dbcan](https://github.com/bcb-unl/run_dbcan)) into the output directory `<outdir>/databases/` if the `--save_db` flag was set.
+Similarly, all downloaded databases are saved (i.e. from [MMseqs2](https://github.com/soedinglab/MMseqs2), [antiSMASH](https://docs.antismash.secondarymetabolites.org), [AMRFinderPlus](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder), [Bakta](https://github.com/oschwengers/bakta), [DeepARG](https://bitbucket.org/gusphdproj/deeparg-ss/src/master), [RGI](https://github.com/arpcard/rgi), [AMPcombi](https://github.com/paleobiotechnology/AMPcombi), [run_dbcan](https://github.com/bcb-unl/run_dbcan), and/or [CAALM](https://github.com/lczong/CAALM)) into the output directory `<outdir>/databases/` if the `--save_db` flag was set.
 
 Furthermore, for reproducibility, versions of all software used in the run is presented in a [MultiQC](http://multiqc.info) report.
 
@@ -44,6 +44,7 @@ results/
 |   ├── gecco/
 |   └── hmmsearch/
 ├── cazyme/
+|      ├── caalm/
 |      └── dbcan/
 ├── databases/
 ├── multiqc/
@@ -109,6 +110,7 @@ Biosynthetic Gene Clusters (BGCs):
 Carbohydrate-active enzymes (CAZYMEs)
 
 - [run_dbcan](https://github.com/bcb-unl/run_dbcan) - carbohydrate-active enzyme (CAZyme), CAZyme gene clusters and substrate detection.
+- [CAALM](#caalm) - carbohydrate-active enzyme (CAZyme) class and family annotation, using protein language models.
 
 Output Summaries:
 
@@ -529,6 +531,24 @@ All results are stored in a SQLite database (`data.db`) which can be explored wi
 </details>
 
 [run_dbcan](https://github.com/bcb-unl/run_dbcan) is an automated tool for carbohydrate-active enzyme (CAZyme), CAZyme gene cluster and substrate annotation.
+
+#### CAALM
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `cazyme/`
+  - `caalm/`
+    - `<sample.id>/`
+      - `<sample.id>_predictions.tsv`: TSV file with one row per protein and the columns `sequence_id`, `pred_is_cazy` (`CAZy` or `Non-CAZy`), `pred_cazy_class` and `pred_cazy_family` (empty when not predicted; multiple values separated by `|`, e.g. `GT|CE` and `GT2|CE4`)
+      - `<sample.id>_probabilities.jsonl`: JSON Lines file with one record per protein: the level 0 CAZyme probability, the level 1 class probabilities and the level 2 family predictions (with score, matched reference sequence and vote count)
+      - `<sample.id>_statistics.tsv`: TSV file with the counts and percentages of predictions per level, class and family (columns `level`, `category`, `count`, `denominator`, `percentage`)
+      - `<sample.id>.log`: CAALM log file
+      - `<sample.id>_level{0,1,2}_embeddings.npy`: protein embeddings of each level (only with `--cazyme_caalm_saveembeddings`)
+
+</details>
+
+[CAALM](https://github.com/lczong/CAALM) (Carbohydrate Activity Annotation with protein Language Models) annotates protein sequences in three levels: CAZyme or not (level 0), CAZy class (level 1) and CAZy family (level 2). It uses ESM-based protein language models, and assigns families by FAISS nearest-neighbour search against reference sequences.
 
 ### Summary tools
 
