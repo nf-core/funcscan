@@ -1,0 +1,16 @@
+{
+    "caalm": {
+        "content": [
+            "sample_1_predictions.tsv:md5,48ba477aa0a4250b350a3b6ec9ffdf79",
+            "sample_2_predictions.tsv:md5,120ba9e288d368b948ee151dc0a67cec",
+            "sample_2_statistics.tsv:md5,e6848ca24852d7d85305838c2e82f04a",
+            true,
+            true
+        ],
+        "timestamp": "2026-12-22T05:56:25.530266187",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    }
+}
