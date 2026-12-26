@@ -662,6 +662,16 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download('lcz
 Then supply `--cazyme_caalm_db <path/to/caalm_models>`.
 
 CAALM is slow on CPU. Use `-profile gpu` to run it on a GPU.
+With the `local` executor, several CAALM tasks can run on the same GPU at the same time and may run short of GPU memory. To run one task at a time, supply this in a custom config with `-c`:
+
+```groovy
+process {
+    withName: CAALM_CAALM {
+        maxForks = 1
+    }
+}
+```
+
 Supply `--cazyme_caalm_saveembeddings` to also save the protein embeddings of each level.
 
 ## Updating the pipeline

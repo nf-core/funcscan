@@ -82,7 +82,7 @@
                     },
                     "caalm/caalm": {
                         "branch": "master",
-                        "git_sha": "8526af1dd14b951caf093e8e5d1c9a02c51fdb8e",
+                        "git_sha": "6488f7421d5f56b02c72b6efb1c6f372ff118735",
                         "installed_by": ["modules"]
                     },
                     "caalm/downloadmodels": {
